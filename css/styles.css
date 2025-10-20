@@ -397,7 +397,7 @@ body.deepseek-theme footer {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: calc(2.5 * var(--spacing-unit));
-    margin-bottom: calc(5 * var(--spacing-unit));
+    margin-bottom: calc(4 * var(--spacing-unit));
 }
 
 .hero-highlight {
@@ -411,6 +411,36 @@ body.deepseek-theme footer {
     border-radius: calc(3 * var(--spacing-unit));
     font-weight: 600;
     color: var(--text-color);
+}
+
+.hero-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: calc(2.5 * var(--spacing-unit));
+    margin-bottom: calc(5 * var(--spacing-unit));
+}
+
+.hero-metric {
+    padding: calc(3 * var(--spacing-unit)) calc(3.5 * var(--spacing-unit));
+    border-radius: calc(3 * var(--spacing-unit));
+    background: rgba(31, 18, 53, 0.04);
+    border: 1px solid rgba(31, 18, 53, 0.08);
+    text-align: left;
+}
+
+.hero-metric-value {
+    display: block;
+    font-size: clamp(1.8rem, 3.4vw, 2.4rem);
+    font-weight: 700;
+    color: var(--text-color);
+    line-height: 1.1;
+}
+
+.hero-metric-label {
+    display: block;
+    margin-top: var(--spacing-unit);
+    font-size: 0.95rem;
+    color: var(--text-muted);
 }
 
 .hero-buttons {
@@ -1014,7 +1044,8 @@ body.deepseek-theme footer {
 }
 
 .footer-legal-links a {
-    color: var(--text-muted);
+    color: inherit;
+    font-weight: 500;
     transition: color var(--transition-speed) ease;
 }
 
@@ -1070,7 +1101,8 @@ body.deepseek-theme footer {
 }
 
 .lang-dropdown.active,
-.lang-switcher:hover .lang-dropdown {
+.lang-switcher:hover .lang-dropdown,
+.lang-switcher:focus-within .lang-dropdown {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
@@ -1155,6 +1187,14 @@ body.deepseek-theme footer {
         margin: 0 auto;
     }
 
+    .hero-metrics {
+        justify-items: center;
+    }
+
+    .hero-metric {
+        text-align: center;
+    }
+
     .paper-content {
         flex-direction: column;
     }
@@ -1215,6 +1255,17 @@ body.deepseek-theme footer {
         justify-content: center;
     }
 
+    .hero-metrics {
+        grid-template-columns: repeat(2, minmax(140px, 1fr));
+        justify-items: center;
+        gap: calc(2 * var(--spacing-unit));
+    }
+
+    .hero-metric {
+        text-align: center;
+        padding: calc(2.5 * var(--spacing-unit));
+    }
+
     .hero-buttons {
         width: 100%;
     }
@@ -1260,6 +1311,12 @@ body.deepseek-theme footer {
     height: auto;
     display: block;
     border-radius: 20px;
+}
+
+@media (max-width: 600px) {
+    .hero-metrics {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 992px) {
