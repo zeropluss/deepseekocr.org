@@ -946,6 +946,23 @@ body.deepseek-theme footer {
     color: var(--text-muted);
 }
 
+.footer-legal-links {
+    margin-top: calc(2 * var(--spacing-unit));
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: calc(2 * var(--spacing-unit));
+}
+
+.footer-legal-links a {
+    color: var(--text-muted);
+    transition: color var(--transition-speed) ease;
+}
+
+.footer-legal-links a:hover {
+    color: var(--primary-color);
+}
+
 /* 语言切换器 */
 .lang-switcher {
     display: flex;
