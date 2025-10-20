@@ -1,495 +1,431 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="keywords" content="Dia TTS, Dia 1.6B, Nari Labs Dia, Dia by Nari Labs, AI音声モデル, テキスト読み上げ, 音声合成, 対話合成, TTS, リアルな声生成, オープンソースTTS, Dia 1.6B TTS" />
-    <title>Dia 1.6B TTS – 対話のための超リアルなAI音声モデル | dia-tts.com</title>
-    <meta name="description" content="Dia 1.6B TTS – Nari Labsによるオープンソースの1.6Bパラメータテキスト読み上げモデル。自然な音声合成と表現豊かな対話生成を提供します。" />
-    <link rel="canonical" href="https://dia-tts.com/ja.html">
-    <!-- Favicon and Touch Icons -->
-    <link rel="shortcut icon" href="images/favicon.ico" />
-    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
-    <link rel="mask-icon" href="images/favicon.svg" color="#8B5CF6" />
-    <script defer data-domain="deepseekocr.org" src="https://click.pageview.click/js/script.js"></script>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BP0FE7P4MJ"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeepSeek OCR | 多言語ビジョン・テキスト圧縮デモ | deepseekocr.org</title>
+  <meta name="description" content="DeepSeek OCRはオープンなDeepSeek-OCRビジョン言語モデルを紹介します。deepseek ocr、deepseekocr、deepseek-ocrプロジェクト向けのライブデモ、ベンチマーク、統合ガイドをチェックしてください。">
+  <meta name="keywords" content="deepseek ocr, deepseekocr, deepseek-ocr, DeepSeek OCR デモ, DeepSeek VL2 OCR, ビジョン言語OCR, マルチモーダルOCR, Hugging Face DeepSeek-OCR">
+  <link rel="canonical" href="https://deepseekocr.org/ja.html">
+  <link rel="alternate" href="https://deepseekocr.org/" hreflang="en">
+  <link rel="alternate" href="https://deepseekocr.org/ja.html" hreflang="ja">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DeepSeek OCR | DeepSeek-OCR公式デモハブ">
+  <meta property="og:description" content="deepseek ocrのハンズオンデモ、リソース、統合ガイドをdeepseekocrとdeepseek-ocr開発者向けに提供します。">
+  <meta property="og:url" content="https://deepseekocr.org/ja.html">
+  <meta property="og:image" content="https://deepseekocr.org/images/show/show1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="deepseekocr.orgのDeepSeek OCR">
+  <meta name="twitter:description" content="deepseek ocrのウォークスルー、埋め込みデモ、統合ガイドをまとめて紹介します。">
+  <meta name="twitter:image" content="https://deepseekocr.org/images/show/show1.jpg">
+  <link rel="shortcut icon" href="images/icon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/icon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/icon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/icon/apple-touch-icon.png">
+  <link rel="mask-icon" href="images/icon/favicon.svg" color="#0F172A">
+  <link rel="stylesheet" href="css/styles.css?v=2.0">
+  <link rel="stylesheet" href="css/seo-styles.css?v=2.0">
+  <link rel="stylesheet" href="css/deepseek.css?v=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-      gtag('config', 'G-BP0FE7P4MJ');
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebSite",
-          "@id": "https://dia-tts.com/#website",
-          "url": "https://dia-tts.com/",
-          "name": "Dia TTS",
-          "publisher": { "@id": "https://dia-tts.com/#organization" },
-          "inLanguage": "ja-JP"
-        },
-        {
-          "@type": "Organization",
-          "@id": "https://dia-tts.com/#organization",
-          "name": "Dia TTS",
-          "url": "https://dia-tts.com/",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://dia-tts.com/images/logo.svg"
-          }
-        },
-        {
-          "@type": "WebPage",
-          "@id": "https://dia-tts.com/#webpage",
-          "url": "https://dia-tts.com/",
-          "name": "Dia 1.6B TTS: 超リアルなAI音声合成プラットフォーム",
-          "description": "Dia 1.6B TTSは革新的な1.6Bパラメータモデルを採用し、自然な音声合成と表現豊かな対話生成を可能にします。"
-        },
-        {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "ホーム",
-              "item": "https://dia-tts.com/"
-            }
-          ]
+  <script defer data-domain="deepseekocr.org" src="https://click.pageview.click/js/script.js"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BP0FE7P4MJ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-BP0FE7P4MJ');
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://deepseekocr.org/#organization",
+        "name": "DeepSeek OCR",
+        "url": "https://deepseekocr.org/",
+        "logo": "https://deepseekocr.org/images/icon/favicon-512x512.png",
+        "sameAs": [
+          "https://huggingface.co/deepseek-ai/DeepSeek-OCR",
+          "https://github.com/deepseek-ai/DeepSeek-OCR"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://deepseekocr.org/#website",
+        "url": "https://deepseekocr.org/ja.html",
+        "name": "deepseekocr.org",
+        "publisher": { "@id": "https://deepseekocr.org/#organization" },
+        "inLanguage": "ja-JP",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://deepseekocr.org/?q={search_term_string}",
+          "query-input": "required name=search_term_string"
         }
-      ]
-    }
-    </script>
-    <link rel="stylesheet" href="css/styles.css?v=1.4">
-    <link rel="stylesheet" href="css/seo-styles.css?v=1.4">
-    <link rel="stylesheet" href="css/dia-localized.css?v=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://deepseekocr.org/#webpage",
+        "url": "https://deepseekocr.org/ja.html",
+        "name": "DeepSeek OCRデモと統合ガイド",
+        "description": "deepseek ocrのライブウォークスルー、ベンチマーク、統合リソースをdeepseekocrとdeepseek-ocrの実務者向けに提供します。",
+        "inLanguage": "ja-JP",
+        "isPartOf": { "@id": "https://deepseekocr.org/#website" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://deepseekocr.org/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "DeepSeek-OCRとは何で、主な用途は何ですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "DeepSeek-OCRは高精度な光学式文字認識とマルチモーダル文書理解に特化したビジョン言語モデルです。オープンなdeepseek ocrリリースは視覚トークンを圧縮し、画像やPDF、スクリーンショットを構造化コンテンツに変換できるようにします。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "DeepSeek OCRの精度は従来のOCRエンジンと比べてどうですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Fox、OmniDocBench、長文ドキュメント評価を含む社内ベンチマークでは、deepseek ocrは10×圧縮でほぼロスレス、20×でも精度60％を維持しました。多言語レイアウトや複雑な表、マルチモーダルプロンプトに強く、多くのテンプレート型OCRパイプラインを上回ります。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "DeepSeek OCRは多言語シナリオに対応していますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。deepseek-ocrと動的解像度のGundamバリアントは、ラテン・CJK・RTLの文字体系にわたる約100言語を処理できます。英語と簡体字中国語のユーザー向けプロンプトやデモに加えて、コミュニティ翻訳も公開されています。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
-<body>
-    <div class="cursor"></div>
-    <div class="hero">
-        <nav>
-            <div class="logo">
-                <img src="images/favicon.svg" alt="Dia TTS ロゴ">
-                <span style="font-size: 1.5rem; font-weight: bold; color: inherit;">Dia TTS</span>
-            </div>
-            <ul class="nav-links">
-                <li><a href="#overview">概要</a></li>
-                <li><a href="#features">特徴</a></li>
-                <li><a href="#demos">デモ</a></li>
-                <li><a href="#installation">インストール</a></li>
-                <li><a href="#technical">技術情報</a></li>
-                <li><a href="https://github.com/nari-labs/dia" class="github-btn" target="_blank"><i class="fab fa-github"></i> GitHub</a></li>
-                <li class="lang-switcher">
-                    <div class="lang-switcher-btn">
-                        <i class="fas fa-globe lang-switcher-icon"></i>
-                        <span>日本語</span>
-                    </div>
-                    <div class="lang-dropdown">
-                        <a href="index.html" class="lang-option">English</a>
-                        <a href="de.html" class="lang-option">Deutsch</a>
-                        <a href="es.html" class="lang-option">Español</a>
-                        <a href="fr.html" class="lang-option">Français</a>
-                        <a href="ja.html" class="lang-option active">日本語</a>
-                        <a href="kr.html" class="lang-option">한국어</a>
-                    </div>
-                </li>
-            </ul>
-            <div class="menu-toggle">
-                <div class="bar"></div>
-                <div class="bar"></div>
-                <div class="bar"></div>
-            </div>
-        </nav>
-        
-        <div class="hero-content">
-            <div class="hero-text">
-                <span class="hero-eyebrow">オープンソース 1.6Bパラメータモデル</span>
-                <h1>Dia 1.6B TTS</h1>
-                <h2>対話のための超リアルなAI音声モデル</h2>
-                <p class="hero-lede">Nari Labsによって開発されたオープンソースの1.6Bパラメータテキスト読み上げモデルで、自然なイントネーション、リズム、感情を持つ人間のような声を生成します。Dia 1.6B TTSをご覧ください。</p>
-                <div class="hero-highlights">
-                    <div class="hero-highlight"><i class="fas fa-microchip" aria-hidden="true"></i><span>10GB VRAM対応</span></div>
-                    <div class="hero-highlight"><i class="fas fa-users" aria-hidden="true"></i><span>マルチスピーカー対話</span></div>
-                    <div class="hero-highlight"><i class="fas fa-scale-balanced" aria-hidden="true"></i><span>Apache 2.0ライセンス</span></div>
-                </div>
-                <div class="hero-metrics">
-                    <div class="hero-metric">
-                        <span class="hero-metric-value">90+</span>
-                        <span class="hero-metric-label">対応言語</span>
-                    </div>
-                    <div class="hero-metric">
-                        <span class="hero-metric-value">24kHz</span>
-                        <span class="hero-metric-label">サンプルレート</span>
-                    </div>
-                    <div class="hero-metric">
-                        <span class="hero-metric-value">1.6B</span>
-                        <span class="hero-metric-label">パラメータ</span>
-                    </div>
-                </div>
-                <div class="hero-buttons">
-                    <a href="#demos" class="btn primary">デモを聴く</a>
-                    <a href="#online-run-iframe-anchor" class="btn secondary">使ってみる</a>
-                </div>
-            </div>
-            <div class="hero-media" aria-hidden="true">
-                <div class="hero-media-card">
-                    <img src="images/a-new-tts-model-capable-of-generating-ultra-realistic-dialogue.webp" alt="Dia TTS ヒーローアニメーション" class="hero-gif" />
-                </div>
-            </div>
+<body class="deepseek-theme">
+  <a class="skip-link" href="#main-content">メインコンテンツへスキップ</a>
+  <div class="cursor" aria-hidden="true"></div>
+  <nav>
+    <div class="container">
+      <div class="nav-wrapper">
+        <div class="logo">
+          <img src="images/icon/favicon.svg" alt="DeepSeek OCRロゴ" width="36" height="36">
+          <span class="logo-title">DeepSeek OCR</span>
         </div>
-    </div>
-
-    <div id="online-run-iframe-anchor" class="iframe-wrapper" style="display: flex; justify-content: center; align-items: center; position: relative; min-height: 1080px; margin-bottom: 48px;">
-      <div id="iframe-loader" style="position: absolute; top:0; left:0; width:100%; height:100%; display:flex; justify-content:center; align-items:center; flex-direction:column; background:#fff; z-index:10;">
-        <lottie-player src="https://assets9.lottiefiles.com/packages/lf20_lk80fpsm.json" background="transparent" speed="1" style="width:150px; height:150px;" loop autoplay></lottie-player>
-        <p style="margin-top:10px;">読み込み中... <span id="countdown">3</span>秒</p>
+        <ul class="nav-links">
+          <li><a href="#features">機能</a></li>
+          <li><a href="#benchmarks">ベンチマーク</a></li>
+          <li><a href="#use-cases">ユースケース</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="https://github.com/deepseek-ai/DeepSeek-OCR" target="_blank" rel="noopener" class="github-btn"><i class="fab fa-github"></i> GitHub</a></li>
+          <li class="lang-switcher">
+            <button class="lang-switcher-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="language-menu">
+              <i class="fas fa-globe lang-switcher-icon" aria-hidden="true"></i>
+              <span>日本語</span>
+            </button>
+            <div class="lang-dropdown" role="menu" id="language-menu">
+              <a href="index.html" class="lang-option" role="menuitem" lang="en">English</a>
+              <a href="de.html" class="lang-option" role="menuitem" lang="de">Deutsch</a>
+              <a href="es.html" class="lang-option" role="menuitem" lang="es">Español</a>
+              <a href="fr.html" class="lang-option" role="menuitem" lang="fr">Français</a>
+              <a href="ja.html" class="lang-option active" role="menuitem" lang="ja">日本語</a>
+              <a href="kr.html" class="lang-option" role="menuitem" lang="ko">한국어</a>
+            </div>
+          </li>
+        </ul>
       </div>
-      <iframe id="main-iframe" src="https://app.dia-tts.com/" frameborder="0" width="1200" height="1080" style="border-radius:12px; box-shadow:0 4px 24px rgba(0,0,0,0.08); visibility:hidden;" allow="clipboard-write; fullscreen"></iframe>
     </div>
+  </nav>
 
-    <section id="overview" class="section section-overview">
-        <div class="container">
-            <h2 class="section-title">Dia 1.6B TTSとは？</h2>
-            <div class="overview-content">
-                <div class="overview-text">
-                    <p>Dia 1.6B TTSは、超リアルな対話合成のために設計された最先端のAIテキスト読み上げモデルです。Nari Labsによって開発され、Apache 2.0ライセンスの下でリリースされたDia 1.6B TTSは、商用ソリューションに匹敵する自然で表現力豊かな音声出力を提供します。</p>
-                    <ul class="feature-list">
-                        <li><i class="fas fa-comment-dots"></i> Dia 1.6B TTSを使用した自然なイントネーション、リズム、感情表現による音声合成</li>
-                        <li><i class="fas fa-microphone"></i> Dia 1.6B TTSによる複数話者での会話生成に最適化</li>
-                        <li><i class="fas fa-memory"></i> 10GB VRAMで実行可能な1.6Bパラメータモデル</li>
-                        <li><i class="fas fa-volume-up"></i> 音声プロンプトによる音声クローニング機能</li>
-                    </ul>
-                </div>
-                <div class="overview-image relative w-[1200px] h-[50px] overflow-hidden rounded-lg">
-                    <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover transform origin-center">
-                        <source src="videos/the fire example.mp4" type="video/mp4">
-                    </video>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="features" class="section section-features">
-        <div class="container">
-            <h2 class="section-title">Dia 1.6B TTSの主な特徴</h2>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon"><i class="fas fa-volume-up"></i></div>
-                    <h3>Dia 1.6B TTSによる優れた音声品質</h3>
-                    <p>Dia 1.6B TTSは、人間のようなイントネーション、リズム、感情を持つ信じられないほど自然な響きの声を生成します。高度なAIモデルは、人間の声と実質的に区別がつかない音声を生成します。</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon"><i class="fas fa-comments"></i></div>
-                    <h3>Dia 1.6B TTS：複数話者サポート</h3>
-                    <p>テキスト内で[S1]や[S2]のような単純なタグを使用して、複数の話者との対話を簡単に作成し、Dia 1.6B TTSで一貫した自然な会話を維持します。</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon"><i class="fas fa-clone"></i></div>
-                    <h3>Dia 1.6B TTSを使用した音声クローニング</h3>
-                    <p>オーディオプロンプト機能を使用して特定の声の特徴をクローンし、Dia 1.6B TTSでパーソナライズされた音声出力のために、複数の生成にわたって一貫した声のアイデンティティを可能にします。</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon"><i class="fas fa-code-branch"></i></div>
-                    <h3>Dia 1.6B TTS：オープンソースモデル</h3>
-                    <p>Apache 2.0ライセンスの下でリリースされており、個人および商用目的での無料利用が可能です。Dia 1.6B TTSの完全なモデルウェイトとコードはGitHubで入手できます。</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="demos" class="section section-demos">
-        <div class="container">
-            <h2 class="section-title">Dia 1.6B TTS オーディオデモ</h2>
-            <div class="demos-wrapper">
-                <div class="demo-content">
-                    <div class="demo-panel active" id="all-panel">
-                        <div class="demo-grid">
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/sample1.wav"></audio>
-                                </div>
-                                <div class="demo-info"><h3>Dia 1.6B TTS：標準使用例 (サンプル1)</h3><p>Dia 1.6B TTSによる基本的な対話生成例。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/sample2.wav"></audio>
-                                </div>
-                                <div class="demo-info"><h3>Dia 1.6B TTS：自然な会話 (サンプル2)</h3><p>Dia 1.6B TTSによるカジュアルなインタラクションのデモンストレーション。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/sample3.wav"></audio>
-                                </div>
-                                <div class="demo-info"><h3>Dia 1.6B TTS：感情的な対話 (サンプル3)</h3><p>Dia 1.6B TTSを使用した表現力豊かで感情的な音声の例。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/sample4.wav"></audio>
-                                </div>
-                                <div class="demo-info"><h3>Dia 1.6B TTS：非言語音 (サンプル4)</h3><p>Dia 1.6B TTSによって生成された咳、鼻をすする音、笑い声を含む。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/sample5.wav"></audio>
-                                </div>
-                                <div class="demo-info"><h3>Dia 1.6B TTS：ラップ例 (サンプル5)</h3><p>Dia 1.6B TTSによるリズムとフローのデモンストレーション。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/sample6.mp3"></audio>
-                                </div>
-                                <div class="demo-info"><h3>Dia 1.6B TTS：オーディオプロンプト機能 (サンプル6)</h3><p>Dia 1.6B TTSを使用した音声クローニングのためのオーディオプロンプト使用例。</p></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <p class="demo-note">
-                    <em>注意：Dia 1.6B TTSでオーディオプロンプトを使用して高品質な出力を得るには、対応するスクリプトを入力テキストの前に付けてください。使いやすさ向上のための文字起こしの自動化が検討されています。</em>
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <section id="video-examples" class="section section-videos" style="padding-top: 40px;">
-        <div class="container">
-            <h2 class="section-title">Dia 1.6B TTS ビデオ例</h2>
-            <div class="demo-grid">
-                <div class="demo-item">
-                    <div class="demo-video" style="background-color: #f0f0f0; border-radius: 8px;">
-                        <video controls autoplay muted loop playsinline style="width: 100%; height: auto; display: block; border-radius: 8px;">
-                            <source src="videos/build a TTS model that rivals NotebookLM Podcast.mp4" type="video/mp4">
-                            お使いのブラウザはビデオタグをサポートしていません。
-                        </video>
-                    </div>
-                    <div class="demo-info"><h3>Dia 1.6B TTS：ポッドキャスト品質</h3><p>Dia 1.6B TTSを使用したポッドキャスト生成の可能性を示す。</p></div>
-                </div>
-                <div class="demo-item">
-                    <div class="demo-video" style="background-color: #f0f0f0; border-radius: 8px;">
-                        <video controls autoplay muted loop playsinline style="width: 100%; height: auto; display: block; border-radius: 8px;">
-                            <source src="videos/Dia is a 1.6B parameter text to speech model .mp4" type="video/mp4">
-                            お使いのブラウザはビデオタグをサポートしていません。
-                        </video>
-                    </div>
-                    <div class="demo-info"><h3>Dia 1.6B TTS：モデル紹介</h3><p>Dia 1.6B TTSの1.6Bパラメータモデルを強調。</p></div>
-                </div>
-                <div class="demo-item">
-                     <div class="demo-video" style="background-color: #f0f0f0; border-radius: 8px;">
-                        <video controls autoplay muted loop playsinline style="width: 100%; height: auto; display: block; border-radius: 8px;">
-                            <source src="videos/nari-labsdia A TTS model capable of generating ultra-realistic dialogue in one pass..mp4" type="video/mp4">
-                            お使いのブラウザはビデオタグをサポートしていません。
-                        </video>
-                    </div>
-                    <div class="demo-info"><h3>Dia 1.6B TTS：超リアルな対話</h3><p>Dia 1.6B TTSによるシングルパス生成のデモンストレーション。</p></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="how-it-works" class="section section-how-it-works">
+  <main id="main-content">
+    <header class="hero" id="hero">
       <div class="container">
-        <h2 class="section-title">Dia 1.6B TTSの仕組み：テキストからリアルな対話へ</h2>
-        <ol class="how-it-works-list">
-          <li>
-            <h3>1. Dia 1.6B TTS用のスクリプトを準備する</h3>
-            <p>Dia 1.6B TTSに変換させたいテキストを記述またはペーストします。文の前に<code>[S1]</code>や<code>[S2]</code>のような簡単なタグを使用して、異なる話者の声を割り当てます。リアリズムを高めるために<code>(笑)</code>や<code>(咳)</code>のような非言語的なキューを含めることもできます。</p>
-          </li>
-          <li>
-            <h3>2. (オプション) Dia 1.6B TTS用のオーディオプロンプトを提供する</h3>
-            <p>特定の声をクローンしたり、感情的なトーンをDia 1.6B TTSでガイドするには、短いオーディオサンプル（5〜15秒）をアップロードし、その正確なトランスクリプト（話者タグ付き）を入力のメインスクリプトの前に付けます。</p>
-          </li>
-          <li>
-            <h3>3. Dia 1.6B TTSでオーディオを生成する</h3>
-            <p>Dia 1.6B TTSモデルを実行します（ローカルのアプリ経由、またはオンラインデモを使用）。モデルはスクリプト全体を1パスで処理し、シームレスな対話を生成します。</p>
-          </li>
-          <li>
-            <h3>4. Dia 1.6B TTSの出力を聴いてダウンロードする</h3>
-            <p>Dia 1.6B TTSから生成されたオーディオを直接再生します。出力は自然なイントネーション、リズム、さらには非言語的なキューも捉え、超リアルなリスニング体験を生み出します。プロジェクト用にオーディオファイルをダウンロードします。</p>
-          </li>
-        </ol>
+        <div class="hero-inner">
+          <div class="hero-main">
+            <div class="hero-badge">
+              <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+              <span>オープンなビジョン言語OCR</span>
+            </div>
+            <h1 class="hero-title">DeepSeek OCR：多言語コンテキスト対応抽出</h1>
+            <p class="hero-copy hero-lede">
+              Deepseek ocrは視覚的な証拠を高密度トークンに圧縮し、チームがテキスト・レイアウト・セマンティクスを1回の推論で復元できるようにします。オープンソース版はOCR、グラウンディング、推論を統合し、請求書や製造ログ、多言語雑誌からMarkdownやJSON、注釈付きテキストをデータプライバシーを保ったままストリーミングできます。
+            </p>
+            <p class="hero-copy hero-supporting">
+              チームはdeepseekocrをvLLMやTransformers、エッジランタイムと組み合わせ、コンプライアンス監査の自動化、ナレッジベースの取り込み、RPAのトリガーを実現しています。deepseek-ocrを使えば、説明可能でスケーラブル、90言語以上に最適化されたドキュメントインテリジェンスパイプラインを構築できます。
+            </p>
+            <div class="hero-cta">
+              <a class="btn primary" href="#live-demo">
+                <i class="fa-solid fa-play" aria-hidden="true"></i> ライブデモを開く
+              </a>
+              <a class="btn secondary" href="#integration">
+                <i class="fa-solid fa-book" aria-hidden="true"></i> 統合ガイド
+              </a>
+            </div>
+          </div>
+          <div class="hero-video" aria-label="DeepSeek OCRのビデオ解説">
+            <div class="responsive-embed">
+              <iframe src="https://www.youtube.com/embed/xO2KkZc0Mj0" title="How to use DeepSeek for OCR - Tech Expert Tutorials" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+        <div class="hero-stats" aria-label="DeepSeek OCRの主要指標">
+          <div class="stat-card">
+            <span class="stat-number">22.9M</span>
+            <span class="stat-label">月間デモセッション</span>
+            <p>Hugging Faceの分析によると、deepseek ocrは本番導入前にマルチモーダル抽出を検証するエンジニアの標準プレイグラウンドです。</p>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">471.5M</span>
+            <span class="stat-label">GitHubインタラクション</span>
+            <p>deepseekocrやdeepseek-ocrの手法をまとめたリポジトリは数億規模の閲覧を集め、統合エコシステムの成熟を示しています。</p>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">10×</span>
+            <span class="stat-label">最適な圧縮域</span>
+            <p>視覚トークンの圧縮により、deepseek-ocrはロスレス品質を保ちながらGPUコストを抑え、忠実度を損なわずに文書キューを拡張できます。</p>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">96+</span>
+            <span class="stat-label">対応言語数</span>
+            <p>動的解像度パイプラインにより、deepseek ocrはラテン、CJK、RTLレイアウトを解読し、パスポートや医薬品添付文書、コンプライアンスアーカイブに対応します。</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="live-demo" class="iframe-section" aria-labelledby="demo-heading">
+      <div class="container">
+        <h2 id="demo-heading" class="section-title">DeepSeek OCR ハンズオンデモ</h2>
+        <p class="section-subtitle">
+          DeepSeek-OCRのHugging Face Spaceでレシートや高密度PDF、テーブル、多言語資料を解析しましょう。埋め込みラボは公式のdeepseek ocrプレイグラウンドを再現しており、サイト内でプロンプトを試せます。
+        </p>
+        <p class="section-subtitle">
+          サンプル請求書を読み込み、契約書をアップロード、スクリーンショットを貼り付けてdeepseek-ocrと従来OCRの結果を比較しましょう。フルスクリーン表示にして圧縮スライダーを調整すると、deepseek ocrが品質と速度をどう両立するかが分かります。
+        </p>
+        <div class="iframe-container">
+          <iframe src="https://prithivmlmods-multimodal-ocr.hf.space" frameborder="0" width="1440" height="860" loading="lazy" title="DeepSeek OCR Hugging Face Space" allow="clipboard-write; fullscreen" class="embed-iframe"></iframe>
+        </div>
       </div>
     </section>
 
-    <section id="installation" class="section section-installation">
-        <div class="container">
-            <h2 class="section-title">Dia 1.6B TTS インストールガイド</h2>
-            <div class="installation-content">
-                <div class="installation-tabs">
-                    <button class="installation-tab active" data-tab="windows">Windows</button>
-                    <button class="installation-tab" data-tab="linux">Linux</button>
-                    <button class="installation-tab" data-tab="online">オンラインデモ</button>
-                </div>
-                <div class="installation-panel active" id="windows-panel">
-                    <div class="code-block">
-                        <pre><code>### Windowsでのインストール
-
-1. リポジトリをクローンする
-   git clone https://github.com/nari-labs/dia.git
-   cd dia
-
-2. Pythonの仮想環境を作成する（Python 3.10推奨）
-   python -m venv venv
-   venv\Scripts\activate.bat
-
-3. 依存関係をインストールする
-   python -m pip install --upgrade pip
-   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
-   pip install -r requirements.txt
-
-4. モデルの重みをダウンロードする
-   # 自動的にダウンロードされるか、Hugging Faceから手動でダウンロードできます
-
-5. アプリケーションを起動する
-   python app.py</code></pre>
-                    </div>
-                </div>
-                <div class="installation-panel" id="linux-panel">
-                    <div class="code-block">
-                        <pre><code class="language-bash">### Linux / macOSでのインストール
-# 手順はLinuxとmacOSで基本的に同じです。
-
-# 前提条件を満たしていることを確認：Python 3.8+、Git、CUDA対応GPU（GPU使用の場合）。
-
-# 1. リポジトリをクローンする
-git clone https://github.com/nari-labs/dia.git
-cd dia
-
-# --- オプションA（推奨）：uvを使用 ---
-# uvは仮想環境と依存関係を自動的に処理します。
-# まだuvをインストールしていない場合：pip install uv
-uv run app.py
-
-# --- オプションB（手動）：venv + pipを使用 ---
-# 手動セットアップを好む場合：
-
-# 2. 仮想環境を作成してアクティベートする（Python 3.10推奨）
-python -m venv .venv
-source .venv/bin/activate
-
-# 3. 依存関係をインストールする
-# （仮想環境がアクティブであることを確認）
-# pipを更新
-python -m pip install --upgrade pip
-
-# CUDA版に合わせたPyTorchをインストール（https://pytorch.orgで確認）
-# CUDA 12.1の例：
-# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
-# CPUのみの例（処理は遅くなります）：
-# pip install torch torchvision torchaudio
-
-# その他の要件をインストール（正確なリストはpyproject.tomlを参照）
-pip install -r requirements.txt
-
-# 4. アプリケーションを起動する
-# （'dia'ディレクトリにいること、環境がアクティブであることを確認）
-python app.py
-
-# --- インターフェースにアクセス ---
-# ブラウザを開き、次のURLにアクセス：http://127.0.0.1:7860
-# （正確なURLはターミナル出力で確認）
-</code></pre>
-                    </div>
-                </div>
-                <div class="installation-panel" id="online-panel">
-                    <div class="code-block">
-                        <pre><code>### Dia 1.6B TTS オンラインデモの使用
-
-Dia 1.6B TTSはHugging Face Spacesで直接試すことができます：
-https://huggingface.co/spaces/nari-labs/Dia-1.6B
-
-1. ページにアクセスする
-2. テキストを入力する（[S1]、[S2]などのタグで話者を指定）
-3. 必要に応じて音声プロンプトをアップロードする
-4. 生成ボタンをクリックする
-5. 出力音声を聴いてダウンロードする</code></pre>
-                    </div>
-                </div>
-            </div>
+    <section id="showcase" aria-labelledby="showcase-heading">
+      <div class="container">
+        <h2 id="showcase-heading" class="section-title">DeepSeek OCR ビジュアルギャラリー</h2>
+        <p class="section-subtitle">deepseek ocrとdeepseek-ocr Gundamバリアントが、商用請求書や多言語パンフレット、科学図版、ECレシートを強い圧縮下でも整合性のある状態で保持する様子をご覧ください。</p>
+        <div class="showcase-grid">
+          <figure class="showcase-item">
+            <img src="images/show/show1.jpg" alt="DeepSeek OCRが商用請求書の合計を抽出している">
+            <figcaption class="showcase-caption">deepseek ocrは小計や税額、SKUレベルの説明を切り出し、下流のレポートダッシュボードに渡す構造化Markdownを生成します。</figcaption>
+          </figure>
+          <figure class="showcase-item">
+            <img src="images/show/show2.jpg" alt="DeepSeek OCRが多言語の財務ドキュメントを処理している">
+            <figcaption class="showcase-caption">deepseekocrは二言語のテーブルを同期し、列の整列と注釈を維持しながら翻訳差分をレビュー用にハイライトします。</figcaption>
+          </figure>
+          <figure class="showcase-item">
+            <img src="images/show/show3.jpg" alt="DeepSeek OCRが技術文書の数式とフローチャートを認識している">
+            <figcaption class="showcase-caption">deepseek-ocrは研究開発ドキュメントから数式や図、コールアウトを復元し、エンジニア向けナレッジベースに索引付けできるようにします。</figcaption>
+          </figure>
+          <figure class="showcase-item">
+            <img src="images/show/show4.jpg" alt="DeepSeek OCRがECレシートから構造化データを抽出している">
+            <figcaption class="showcase-caption">小売チームは検証ルールと組み合わせて、SKU、価格、割引を照合し、クリーンなデータを会計システムへ送信します。</figcaption>
+          </figure>
+          <figure class="showcase-item">
+            <img src="images/show/fig1.png" alt="DeepSeek OCRの圧縮研究チャート">
+            <figcaption class="showcase-caption">研究ビジュアルは、deepseek-ocrが10×圧縮でもほぼロスレス出力を維持し、20×を超えても緩やかに劣化することを示しています。</figcaption>
+          </figure>
         </div>
+      </div>
     </section>
 
-    <section id="technical" class="section section-paper">
-        <div class="container">
-            <h2 class="section-title">Dia 1.6B TTS 技術情報</h2>
-            <div class="paper-content">
-                <div class="paper-image">
-                    <img src="images/dia-tts.png" alt="Dia 1.6B TTS アーキテクチャ図">
-                </div>
-                <div class="paper-info">
-                    <h3>Dia 1.6B TTS - 超リアルな対話合成モデル</h3>
-                    <p>Dia 1.6B TTSは、1.6Bパラメータを持つ最先端のテキスト読み上げモデルで、自然なイントネーション、リズム、感情を持つ人間のような声を生成します。エンタープライズグレードのGPUでは、Dia 1.6B TTSはリアルタイムでオーディオを生成でき、A4000 GPUは約40トークン/秒を生成します（86トークンが1秒のオーディオに相当）。</p>
-                    <p>フルバージョンを実行するには約10GBのVRAMが必要です。Dia 1.6B TTSの量子化バージョンは、ローエンドハードウェアでのアクセシビリティを向上させるために将来のアップデートで計画されています。</p>
-                    <div class="paper-links">
-                        <a href="https://github.com/nari-labs/dia" class="btn secondary" target="_blank"><i class="fab fa-github"></i> Dia 1.6B TTS用GitHubリポジトリ</a>
-                        <a href="https://huggingface.co/spaces/nari-labs/Dia-1.6B" class="btn primary" target="_blank"><i class="fas fa-globe"></i> Dia 1.6B TTSのオンラインデモ</a>
-                    </div>
-                </div>
-            </div>
+    <section id="features" aria-labelledby="features-heading">
+      <div class="container">
+        <h2 id="features-heading" class="section-title">開発者がDeepSeek OCRを選ぶ理由</h2>
+        <p class="section-subtitle">deepseek ocrスタックは動的ビジョントークンとLLM推論を融合し、従来エンジンが追随しにくい精度を実現します。</p>
+        <div class="features-grid">
+          <article class="card">
+            <h3>動的解像度Gundamモード</h3>
+            <p>deepseek-ocr Gundamは640×640と1024×1024のクロップを賢く切り替え、密な請求書や設計図、マルチカラム雑誌でもコンテキスト長を膨らませずに判読性を保ちます。</p>
+          </article>
+          <article class="card">
+            <h3>構造化出力プロンプト</h3>
+            <p>"&lt;|grounding|&gt;Convert the document to markdown"や"Locate &lt;|ref|&gt;invoice total&lt;|/ref|&gt;"といったプロンプトを組み立て、1回のdeepseek ocr呼び出しでMarkdownやHTML、JSON、指定スパンを取得できます。</p>
+          </article>
+          <article class="card">
+            <h3>マルチモーダル圧縮</h3>
+            <p>視覚トークン圧縮により推論スループットを維持しつつ（A100 40GのvLLMで約2500トークン/秒）、長尺PDFでもdeepseekocrの可読性を保ちます。</p>
+          </article>
+          <article class="card">
+            <h3>オープンガバナンス</h3>
+            <p>MITライセンスで公開されたdeepseek-ocrは、アカデミア・企業・公共分野のワークロードに向けたPull Requestやローカライズ文書、コミュニティファインチューニングを歓迎します。</p>
+          </article>
+          <article class="card">
+            <h3>レイアウトとテーブルの忠実度</h3>
+            <p>OmniDocBenchのベンチマークでは、deepseek ocrが複数ヘッダーのテーブルを整列させ、テンプレート型OCRで起きがちな列のズレを抑えることが示されています。</p>
+          </article>
+          <article class="card">
+            <h3>柔軟なデプロイ</h3>
+            <p>vLLMやTransformers、独自パイプラインでCUDA 11.8+環境に展開できます。ローカルワークステーション、マネージドKubernetes、サーバーレスGPUバースト向けチュートリアルも揃っています。</p>
+          </article>
         </div>
+        <p class="section-note">deepseek ocrをRAGやドキュメントエージェント、下流分析と組み合わせて手作業レビューを減らしましょう。deepseekocrのロードマップは進化を続けており、低解像度スキャンでの精度を高めつつレイテンシーを抑えた新しいdeepseek-ocrチェックポイントにご期待ください。</p>
+      </div>
     </section>
 
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-logo">
-                    <img src="images/favicon.svg" alt="Dia TTS ロゴ">
-                    <h2>Dia TTS</h2>
-                </div>
-                <div class="footer-links">
-                    <div class="footer-column">
-                        <h3>プロジェクト</h3>
-                        <ul>
-                            <li><a href="#overview">概要</a></li>
-                            <li><a href="#features">特徴</a></li>
-                            <li><a href="#demos">デモ</a></li>
-                            <li><a href="#installation">インストール</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-column">
-                        <h3>リソース</h3>
-                        <ul>
-                            <li><a href="https://github.com/nari-labs/dia" target="_blank">GitHub</a></li>
-                            <li><a href="https://huggingface.co/spaces/nari-labs/Dia-1.6B" target="_blank">Hugging Face</a></li>
-                            <li><a href="https://tally.so/r/meokbo" target="_blank">Nari Labs</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 Dia TTS. Dia 1.6B TTSを使用した超リアルな対話生成のためのAI音声モデル</p>
-                <p class="footer-disclaimer">
-                  このウェブサイトは、Dia 1.6B TTSを紹介するAI愛好家による独立したファンメイドプロジェクトです。<br> 公式のDia TTSチームやNari Labsとは提携、承認、または関連していません。
-                </p>
-                <div class="footer-legal-links">
-                  <a href="terms.html">利用規約</a>
-                  <a href="sitemap.xml">サイトマップ</a>
-                  <a href="README.md">README</a>
-                  <a href="privacy.html">プライバシーポリシー</a>
-                  <a href="contact.html">お問い合わせ</a>
-                  <a href="blog.html">ブログ</a>
-                  <a href="about.html">Dia TTSについて</a>
-                </div>
-                <div class="footer-lang-switch">
-                  <a href="index.html">EN</a> |
-                  <a href="de.html">DE</a> |
-                  <a href="es.html">ES</a> |
-                  <a href="fr.html">FR</a> |
-                  <a href="ja.html" class="active">JA</a> |
-                  <a href="kr.html">KR</a>
-                </div>
-            </div>
+    <section id="benchmarks" aria-labelledby="benchmarks-heading">
+      <div class="container">
+        <h2 id="benchmarks-heading" class="section-title">DeepSeek OCR ベンチマークと技術ハイライト</h2>
+        <p class="section-subtitle">GitHubやHugging Face、コミュニティ検証のデータが、deepseekocrのグローバルワークロードでの信頼性を裏付けます。</p>
+        <div class="benchmarks-grid">
+          <article class="card">
+            <h3>圧縮スタディ</h3>
+            <p>deepseek ocrは10×圧縮でも損失をほぼゼロに抑えます。20×でも60&nbsp;%の精度を維持し、コスト重視の取り込みパイプラインに最適です。</p>
+          </article>
+          <article class="card">
+            <h3>トラフィック指標</h3>
+            <p>Hugging Faceはdeepseek-ocr資産への月間訪問が22.9&nbsp;Mに達したと報告し、GitHubは471.49&nbsp;M件のユニークインタラクションを記録しており、本番適性を示しています。</p>
+          </article>
+          <article class="card">
+            <h3>コンテキスト理解</h3>
+            <p>LLM中心の推論により、deepseekocrは図面の説明やレシート注釈、バウンディングボックスのラベリングを、別個のOCR+NLPスタックなしで行えます。</p>
+          </article>
+          <article class="card">
+            <h3>セキュリティと倫理ノート</h3>
+            <p>機微な運用ではプライバシーレビューを実施してください。コミュニティのフィードバックは、法務・医療記録での幻覚を最小化する重要性を強調しています。</p>
+          </article>
         </div>
-    </footer>
+        <p class="section-note">deepseek ocrはビジョン言語モデルとして動作するため、ベンチマーク評価にはプロンプト設計や後処理メトリクスも含めましょう。deepseekocrの精度を手動サンプリングと合わせて監視し、deepseek-ocrの展開が規制要件を満たすようにしてください。</p>
+      </div>
+    </section>
 
-    <script src="js/script.js"></script>
-    <script src="js/seo-animations.js" defer></script>
-    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <section id="use-cases" aria-labelledby="use-cases-heading">
+      <div class="container">
+        <h2 id="use-cases-heading" class="section-title">DeepSeek-OCRで広がるユースケース</h2>
+        <p class="section-subtitle">開発者サンドボックスからエンタープライズ文書インテリジェンスまで、deepseek ocrは迅速に適応します。</p>
+        <div class="use-cases-grid">
+          <article class="card">
+            <h3>AIドキュメント管理</h3>
+            <p>画像PDFを検索可能なMarkdownに変換し、脚注抽出や自動要約をdeepseekocrプロンプトとRAGツールチェーンで実現します。deepseek ocrは正規化されたテキストやバウンディングボックス、視覚キューを提供し、検索インデックスの信頼性を確保します。</p>
+          </article>
+          <article class="card">
+            <h3>RPAとワークフロー自動化</h3>
+            <p>deepseek-ocrをn8nやカスタムHTTPノードと連携し、GPTやClaude、Geminiによる推論ステップを起動しつつ、構造化テーブル出力を維持します。deepseek ocrが高精度抽出を担い、ボットが意思決定を行う自動チェーンが構築できます。</p>
+          </article>
+          <article class="card">
+            <h3>ローカルファーストなコンプライアンス</h3>
+            <p>MITライセンスの重みをプライベートデータセンターで稼働させ、機密契約やID、研究ノートを自社管理下に置きます。deepseekocrのチェックポイントは量子化しやすく、監査に耐えるエアギャップ型deepseek-ocr環境を構築できます。</p>
+          </article>
+          <article class="card">
+            <h3>研究とアーカイブ</h3>
+            <p>教育機関はdeepseek ocrと人手レビューを組み合わせて古い雑誌や手書きメモをアーカイブし、転記サイクルを大幅に短縮しています。図書館はdeepseekocrメタデータを活用し、検索ポータルやデジタルヒューマニティーズプロジェクトを推進しています。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="insights" aria-labelledby="insights-heading">
+      <div class="container">
+        <h2 id="insights-heading" class="section-title">DeepSeek OCR エコシステムインサイト</h2>
+        <p class="section-subtitle">Hugging FaceやGitHub、開発者コミュニティのテレメトリが、deepseek ocrが研究リリースから本番OCR基盤へ成長している様子を示しています。</p>
+        <div class="longform">
+          <article class="longform-card">
+            <h3>グローバルトラクションとリリースサイクル</h3>
+            <p>Hugging Faceは公式デモの月間セッションが<strong>22.9&nbsp;M</strong>、deepseekocrやdeepseek-ocrを参照するGitHubプロジェクトのビューが<strong>471.49&nbsp;M</strong>を超えたと報告しています。圧縮を意識したOCRへの需要は、レイアウト文脈を保ちながらGPUコストを抑えたい開発者ニーズを示しています。</p>
+            <p>新しいチェックポイントは「コンテキスト光学圧縮」の方針を継続し、deepseek ocrは10×圧縮でほぼロスレス、20×でも約60&nbsp;%の忠実度を保ちます。これにより製品チームはリソースを抑えつつ大規模バックログを処理し、下流システムが信頼できる整形テキストを届けられます。</p>
+          </article>
+          <article class="longform-card">
+            <h3>コミュニティの議論と現場からの声</h3>
+            <p>Hacker Newsではdeepseek-ocrホワイトペーパーを分析し、セマンティックトークンプーリングと従来のOCRヒューリスティックを比較する議論が行われています。Redditのr/LocalLLaMAやr/MachineLearning、オートメーションフォーラムには、deepseek ocrをn8nやAirflow、独自ETLに組み込むチュートリアルが並びます。</p>
+            <p>運用者はdeepseekocrが複雑な表や手書きを処理できる点を評価しつつ、品質ゲートやJSONスキーマ検証、抜き取り監査などのガードレールを推奨しています。共有された教訓は、CRMやBIにデータを渡す前に軽量なレビューを組み合わせて幻覚を排除することです。</p>
+          </article>
+          <article class="longform-card">
+            <h3>業界比較とデプロイパターン</h3>
+            <p>アナリストはdeepseek ocrをAzure Document IntelligenceやGoogle Vision API、ABBYYと比較し、オープンモデルがSaaSを置き換えるタイミングを検討しています。OmniAIやAI Advancesのベンチマークは、deepseekocrが表の整列や低照度耐性を改善し、差が急速に縮まっていることを示します。</p>
+            <p>企業事例では、コンプライアンスアーカイブや物流レシート、医薬ラベリングでdeepseek-ocrが活用されています。チームはvLLMマイクロサービスやFastAPI、n8nテンプレートを組み合わせ、最小限のグルーコードでdeepseek ocr出力をRAG検索やサポート用コパイロット、RPAボットに接続します。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="integration" aria-labelledby="integration-heading">
+      <div class="container">
+        <h2 id="integration-heading" class="section-title">統合プレイブック</h2>
+        <p class="section-subtitle">deepseekocrをスタックに組み込む手順を紹介します。</p>
+        <div class="cta-grid">
+          <article class="card">
+            <h3>1. 依存関係をインストール</h3>
+            <p><code>github.com/deepseek-ai/DeepSeek-OCR</code>をクローンし、Python 3.12環境を作成して<code>torch==2.6.0</code>、<code>vllm==0.8.5</code>、プロジェクト要件をインストールします。必要に応じて<code>flash-attn</code>で推論を高速化できます。</p>
+            <p>エアギャップ環境では<code>pip download</code>でホイールを準備し、モデル重みをアーティファクトストアにミラーし、チェックサム検証を自動化してdeepseek-ocrの再現性を確保します。</p>
+          </article>
+          <article class="card">
+            <h3>2. 推論モードを選択</h3>
+            <p>画像ストリーミングには<code>run_dpsk_ocr_image.py</code>、長尺PDFには<code>run_dpsk_ocr_pdf.py</code>を利用してください。Transformersユーザーは<code>model.infer(... test_compress=True)</code>で圧縮を評価できます。</p>
+            <p>本番環境ではdeepseek ocrをvLLMマイクロサービスやFastAPIゲートウェイでラップし、GPUワーカーのオートスケール、メトリクス収集、ヘルスエンドポイントを整備して負荷下でも安定運用します。</p>
+          </article>
+          <article class="card">
+            <h3>3. 構造化のためにプロンプト設計</h3>
+            <p>"&lt;image&gt;\n&lt;|grounding|&gt;Convert the document to markdown."などのテンプレートでレイアウトを維持し、"Locate &lt;|ref|&gt;tax rate&lt;|/ref|&gt;"で特定値を抽出します。</p>
+            <p>"preserve multi-column format"などのレイアウト指示や"respond in English"といった言語指定を追加し、deepseekocrの出力を安定させましょう。実績のあるdeepseek-ocrプロンプトはバージョン管理で共有しましょう。</p>
+          </article>
+          <article class="card">
+            <h3>4. 検証とモニタリング</h3>
+            <p>幻覚対策の品質チェックを導入し、圧縮率を監視し、コミュニティのIssue Trackerと連携してdeepseek ocrの性能を維持します。</p>
+            <p>GrafanaやPrometheusにメトリクスを送り、OCR成功率や平均圧縮目標、人によるレビュー割合を追跡してdeepseek-ocrの判断が監査に耐えられるようにします。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-heading">
+      <div class="container">
+        <h2 id="faq-heading" class="section-title">DeepSeek OCR FAQ</h2>
+        <div class="faq-item">
+          <h3>deepseek ocrはどのデータセットで学習していますか？</h3>
+          <p>deepseek-ocrはGOT-OCR2.0やMinerUといったコミュニティの公開ベンチマークを基盤とし、Vary、PaddleOCR、OneChart、Slow Perception、Fox、OmniDocBenchの評価スイートに感謝しています。</p>
+          <p>チームはAnna's Archiveや公開された法的文書、企業PDFなどを追加し、自分たちのドメインに適したファインチューニングを行います。ロングテールのサンプルを与えることで、deepseek-ocrはデータドリフトにも強くなります。</p>
+        </div>
+        <div class="faq-item">
+          <h3>deepseekocrの出力で幻覚を抑えるには？</h3>
+          <p><code>test_compress=True</code>を有効にし、JSONスキーマ検証を要求し、最終的に正規表現で抽出結果をクロスチェックしてください。重要な業務では人のレビューを挟むと安心です。</p>
+          <p>コミュニティのプレイブックは2段階フローを推奨します。まずdeepseekocrを実行し、その後LLMで要約し、信頼度スコアと差分可視化を記録します。閾値未満の結果は人間にルーティングし、本番システムに直接入れないようにします。</p>
+        </div>
+        <div class="faq-item">
+          <h3>deepseek-ocrはコンシューマーGPUで動作しますか？</h3>
+          <p>はい。TinyとSmallは12&nbsp;GB VRAMで快適に動作し、BaseとGundamは24&nbsp;GB以上があると効果的です。Linux・Windows・macOS向けのコミュニティガイドも公開されています。</p>
+          <p>エッジデバイスではTinyチェックポイントを量子化し、TensorRT-LLMやONNX Runtime経由でエクスポートすると、キオスクや産業用スキャナ、ロボティクスでも省電力でdeepseek ocrを提供できます。</p>
+        </div>
+        <div class="faq-item">
+          <h3>翻訳やバグ修正はどこにコントリビュートできますか？</h3>
+          <p>公式GitHubリポジトリでPull Requestを送り、Hugging Faceディスカッションでローカルプロンプトを共有してください。deepseekocrは英語と簡体字中国語のドキュメント更新を優先しています。</p>
+          <p>スクリプトやDockerfile、ワークフローガイドをGitHubやHugging Face、Redditで共有し、deepseek-ocrコミュニティ全体で再現性と導入スピードを高めましょう。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> deepseekocr.org · グローバルなオープンソースコミュニティのためのDeepSeek OCRリソース。</p>
+      <div class="footer-legal-links">
+        <a href="terms.html">利用規約</a>
+        <a href="sitemap.xml">サイトマップ</a>
+        <a href="README.md">README</a>
+        <a href="privacy.html">プライバシーポリシー</a>
+        <a href="contact.html">お問い合わせ</a>
+        <a href="blog.html">ブログ</a>
+        <a href="about.html">DeepSeek OCRについて</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script src="js/seo-animations.js" defer></script>
 </body>
 </html>

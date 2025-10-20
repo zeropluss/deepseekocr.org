@@ -214,22 +214,73 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     // Language switcher dropdown
-    const langSwitcherBtn = document.querySelector('.lang-switcher-btn');
-    const langDropdown = document.querySelector('.lang-dropdown');
-    
-    if (langSwitcherBtn && langDropdown) {
+    const langSwitchers = document.querySelectorAll('.lang-switcher');
+
+    langSwitchers.forEach((langSwitcher) => {
+        const langSwitcherBtn = langSwitcher.querySelector('.lang-switcher-btn');
+        const langDropdown = langSwitcher.querySelector('.lang-dropdown');
+
+        if (!(langSwitcherBtn && langDropdown)) {
+            return;
+        }
+
+        const setDropdownState = (isOpen) => {
+            langDropdown.classList.toggle('active', isOpen);
+            langSwitcher.classList.toggle('open', isOpen);
+            langSwitcherBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        };
+
+        const closeDropdown = () => setDropdownState(false);
+
         langSwitcherBtn.addEventListener('click', (event) => {
             event.stopPropagation(); // Prevent click from immediately closing dropdown
-            langDropdown.classList.toggle('active');
+            const shouldOpen = !langDropdown.classList.contains('active');
+            setDropdownState(shouldOpen);
+            if (shouldOpen && event.detail === 0) {
+                const firstOption = langDropdown.querySelector('.lang-option');
+                if (firstOption) {
+                    firstOption.focus();
+                }
+            }
+        });
+        
+        langSwitcherBtn.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                closeDropdown();
+            }
+            if (event.key === 'ArrowDown') {
+                if (!langDropdown.classList.contains('active')) {
+                    setDropdownState(true);
+                }
+                const firstOption = langDropdown.querySelector('.lang-option');
+                if (firstOption) {
+                    firstOption.focus();
+                    event.preventDefault();
+                }
+            }
+        });
+
+        langDropdown.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                closeDropdown();
+                langSwitcherBtn.focus();
+            }
+        });
+
+        langSwitcher.addEventListener('focusout', (event) => {
+            const nextFocusTarget = event.relatedTarget;
+            if (!langSwitcher.contains(nextFocusTarget)) {
+                closeDropdown();
+            }
         });
         
         // Close dropdown if clicked outside
         document.addEventListener('click', (event) => {
-            if (!langSwitcherBtn.contains(event.target) && !langDropdown.contains(event.target)) {
-                langDropdown.classList.remove('active');
+            if (!langSwitcher.contains(event.target)) {
+                closeDropdown();
             }
         });
-    }
+    });
 
     // Update footer year when placeholder exists
     const yearElement = document.getElementById('year');
