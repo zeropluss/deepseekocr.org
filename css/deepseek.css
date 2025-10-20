@@ -88,10 +88,10 @@ nav .nav-links a {
 }
 
 .hero-inner {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-  gap: clamp(40px, 6vw, 68px);
-  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 5vw, 52px);
+  align-items: stretch;
   position: relative;
   z-index: 2;
 }
@@ -628,12 +628,10 @@ footer {
 
 @media (max-width: 768px) {
   .hero-inner {
-    grid-template-columns: 1fr;
-    gap: 38px;
+    gap: 32px;
   }
 
   .hero-video {
-    order: -1;
     min-height: 340px;
   }
 
