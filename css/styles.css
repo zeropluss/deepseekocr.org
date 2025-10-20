@@ -413,6 +413,11 @@ body.deepseek-theme footer {
     color: var(--text-color);
 }
 
+.hero-highlight i {
+    color: var(--secondary-color);
+    font-size: 1.1rem;
+}
+
 .hero-metrics {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
