@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="Dia TTS, Dia 1.6B, Nari Labs Dia, Dia by Nari Labs, AI 음성 모델, 텍스트 음성 변환, 음성 합성, 대화 합성, TTS, 현실적인 음성 생성기, 오픈 소스 TTS, Dia 1.6B TTS" />
+    <title>Dia 1.6B TTS – 대화를 위한 초현실적인 AI 음성 모델 | dia-tts.com</title>
+    <meta name="description" content="Dia 1.6B TTS – Nari Labs가 개발한 오픈 소스 16억 파라미터 텍스트 음성 변환 모델로, 자연스러운 음성 합성과 표현력 있는 대화 생성을 제공합니다." />
+    <link rel="canonical" href="https://dia-tts.com/kr.html">
+    <link rel="alternate" hreflang="en" href="https://dia-tts.com/index.html" />
+    <link rel="alternate" hreflang="de" href="https://dia-tts.com/de.html" />
+    <link rel="alternate" hreflang="es" href="https://dia-tts.com/es.html" />
+    <link rel="alternate" hreflang="fr" href="https://dia-tts.com/fr.html" />
+    <link rel="alternate" hreflang="ja" href="https://dia-tts.com/ja.html" />
+    <link rel="alternate" hreflang="ko" href="https://dia-tts.com/kr.html" />
+    <link rel="alternate" hreflang="x-default" href="https://dia-tts.com/index.html" />
+    <!-- Favicon and Touch Icons -->
+    <link rel="shortcut icon" href="images/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
+    <link rel="mask-icon" href="images/favicon.svg" color="#8B5CF6" />
+    <script defer data-domain="dia-tts.com" src="https://click.pageview.click/js/script.js"></script>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NREFYP3DFG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-NREFYP3DFG');
+</script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://dia-tts.com/#website",
+          "url": "https://dia-tts.com/",
+          "name": "Dia TTS",
+          "publisher": { "@id": "https://dia-tts.com/#organization" },
+          "inLanguage": "ko-KR"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://dia-tts.com/#organization",
+          "name": "Dia TTS",
+          "url": "https://dia-tts.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://dia-tts.com/images/logo.svg"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://dia-tts.com/kr.html#webpage",
+          "url": "https://dia-tts.com/kr.html",
+          "name": "Dia 1.6B TTS: 초현실적인 AI 음성 합성 플랫폼",
+          "description": "Dia 1.6B TTS는 혁신적인 16억 파라미터 모델을 사용하여 자연스러운 음성 합성과 표현력 있는 대화 생성을 가능하게 합니다.",
+           "breadcrumb": {
+             "@id": "https://dia-tts.com/kr.html#breadcrumb"
+           },
+           "inLanguage": "ko-KR",
+           "potentialAction": [
+             {
+               "@type": "ReadAction",
+               "target": [
+                 "https://dia-tts.com/kr.html"
+               ]
+             }
+           ]
+        },
+        {
+           "@type": "BreadcrumbList",
+           "@id": "https://dia-tts.com/kr.html#breadcrumb",
+           "itemListElement": [
+             {
+               "@type": "ListItem",
+               "position": 1,
+               "name": "홈",
+               "item": "https://dia-tts.com/kr.html"
+             }
+           ]
+         }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="css/styles.css?v=1.4">
+    <link rel="stylesheet" href="css/seo-styles.css?v=1.4">
+    <link rel="stylesheet" href="css/dia-localized.css?v=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+<body>
+    <div class="cursor"></div>
+    <div class="hero">
+        <nav>
+            <div class="logo">
+                <img src="images/favicon.svg" alt="Dia TTS 로고">
+                <span style="font-size: 1.5rem; font-weight: bold; color: inherit;">Dia TTS</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#overview">개요</a></li>
+                <li><a href="#features">특징</a></li>
+                <li><a href="#demos">데모</a></li>
+                <li><a href="#installation">설치</a></li>
+                <li><a href="#technical">기술 정보</a></li>
+                <li><a href="https://github.com/nari-labs/dia" class="github-btn" target="_blank"><i class="fab fa-github"></i> GitHub</a></li>
+                <li class="lang-switcher">
+                    <div class="lang-switcher-btn">
+                        <i class="fas fa-globe lang-switcher-icon"></i>
+                        <span>한국어</span>
+                    </div>
+                    <div class="lang-dropdown">
+                        <a href="index.html" class="lang-option">English</a>
+                        <a href="de.html" class="lang-option">Deutsch</a>
+                        <a href="es.html" class="lang-option">Español</a>
+                        <a href="fr.html" class="lang-option">Français</a>
+                        <a href="ja.html" class="lang-option">日本語</a>
+                        <a href="kr.html" class="lang-option active">한국어</a>
+                    </div>
+                </li>
+            </ul>
+            <div class="menu-toggle">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </nav>
+
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="glitch" data-text="Dia 1.6B TTS">Dia 1.6B TTS</h1>
+                <h2>대화를 위한 초현실적인 AI 음성 모델</h2>
+                <p>Nari Labs에서 개발한 오픈 소스 16억 파라미터 텍스트 음성 변환 모델로, 자연스러운 억양, 리듬, 감정을 담아 사람과 유사한 음성을 생성합니다.</p>
+                <div class="hero-buttons">
+                    <a href="#demos" class="btn primary">데모 듣기</a>
+                    <a href="#online-run-iframe-anchor" class="btn secondary">시작하기</a>
+                </div>
+            </div>
+            <div class="hero-animation">
+                <div class="frame-container">
+                    <img src="images/a-new-tts-model-capable-of-generating-ultra-realistic-dialogue.webp" alt="Dia TTS 히어로 애니메이션" class="hero-gif" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="online-run-iframe-anchor" class="iframe-wrapper" style="display: flex; justify-content: center; align-items: center; position: relative; min-height: 900px; margin-bottom: 48px;">
+      <div id="iframe-loader" style="position: absolute; top:0; left:0; width:100%; height:100%; display:flex; justify-content:center; align-items:center; flex-direction:column; background:#fff; z-index:10;">
+        <lottie-player src="https://assets9.lottiefiles.com/packages/lf20_lk80fpsm.json" background="transparent" speed="1" style="width:150px; height:150px;" loop autoplay></lottie-player>
+        <p style="margin-top:10px;">로딩 중... <span id="countdown">3</span>초</p>
+      </div>
+      <iframe id="main-iframe" src="https://app.dia-tts.com/" frameborder="0" width="1200" height="900" style="border-radius:12px; box-shadow:0 4px 24px rgba(0,0,0,0.08); visibility:hidden;" allow="clipboard-write; fullscreen"></iframe>
+    </div>
+
+    <section id="overview" class="section section-overview">
+        <div class="container">
+            <h2 class="section-title">Dia 1.6B TTS란 무엇인가요?</h2>
+            <div class="overview-content">
+                <div class="overview-text">
+                    <p>Dia 1.6B TTS는 초현실적인 대화 합성을 위해 설계된 최첨단 AI 텍스트 음성 변환 모델입니다. Nari Labs에서 개발하고 Apache 2.0 라이선스로 출시되었으며, 상용 솔루션에 버금가는 자연스럽고 표현력 있는 음성 출력을 제공합니다.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-comment-dots"></i> 자연스러운 억양, 리듬, 감정 표현을 갖춘 음성 합성</li>
+                        <li><i class="fas fa-microphone"></i> 여러 화자가 참여하는 대화 생성에 최적화됨</li>
+                        <li><i class="fas fa-memory"></i> 10GB VRAM에서 실행되는 16억 파라미터 모델 (Dia 1.6B TTS)</li>
+                        <li><i class="fas fa-volume-up"></i> 오디오 프롬프트를 통한 음성 복제 기능</li>
+                    </ul>
+                </div>
+                <div class="overview-image relative w-[1200px] h-[50px] overflow-hidden rounded-lg">
+                    <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover transform origin-center">
+                        <source src="videos/the fire example.mp4" type="video/mp4">
+                        브라우저가 비디오 태그를 지원하지 않습니다.
+                    </video>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="section section-features">
+        <div class="container">
+            <h2 class="section-title">주요 특징</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-volume-up"></i></div>
+                    <h3>우수한 음성 품질</h3>
+                    <p>Dia TTS는 사람과 같은 억양, 리듬, 감정을 담아 놀랍도록 자연스러운 음성을 생성합니다. 고급 AI 모델은 실제 사람의 목소리와 거의 구별할 수 없는 음성을 만듭니다.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-comments"></i></div>
+                    <h3>다중 화자 지원</h3>
+                    <p>텍스트에 [S1], [S2]와 같은 간단한 태그를 사용하여 여러 화자의 대화를 쉽게 만들고, 일관성 있는 자연스러운 대화를 유지할 수 있습니다.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-clone"></i></div>
+                    <h3>음성 복제</h3>
+                    <p>오디오 프롬프트 기능을 사용하여 특정 음성 특징을 복제하고, 여러 세대에 걸쳐 일관된 음성 정체성을 유지하여 개인화된 음성 출력을 가능하게 합니다.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-code-branch"></i></div>
+                    <h3>오픈 소스</h3>
+                    <p>Apache 2.0 라이선스로 출시되어 개인 및 상업적 목적으로 무료 사용이 가능합니다. 전체 모델 가중치와 코드는 GitHub에서 확인할 수 있습니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="demos" class="section section-demos">
+        <div class="container">
+            <h2 class="section-title">오디오 데모</h2>
+            <div class="demos-wrapper">
+                <div class="demo-content">
+                    <div class="demo-panel active" id="all-panel">
+                        <div class="demo-grid">
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/sample1.wav"></audio>
+                                </div>
+                                <div class="demo-info"><h3>표준 사용법 (샘플 1)</h3><p>기본적인 대화 생성 예시.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/sample2.wav"></audio>
+                                </div>
+                                <div class="demo-info"><h3>자연스러운 대화 (샘플 2)</h3><p>일상적인 상호작용 시연.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/sample3.wav"></audio>
+                                </div>
+                                <div class="demo-info"><h3>감정적인 대화 (샘플 3)</h3><p>표현력이 풍부하고 감정이 고조된 음성 예시.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/sample4.wav"></audio>
+                                </div>
+                                <div class="demo-info"><h3>비언어적 소리 (샘플 4)</h3><p>기침, 킁킁거림, 웃음소리 포함.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/sample5.wav"></audio>
+                                </div>
+                                <div class="demo-info"><h3>랩 예시 (샘플 5)</h3><p>리듬과 플로우 시연.</p></div>
+                            </div>
+                             <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/sample6.mp3"></audio>
+                                </div>
+                                <div class="demo-info"><h3>오디오 프롬프트 기능 (샘플 6)</h3><p>음성 복제를 위한 오디오 프롬프트 사용 예시.</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="demo-note">
+                    <em>참고: 오디오 프롬프트로 고품질 출력을 얻으려면 해당 스크립트를 입력 텍스트 앞에 추가하세요. 더 쉬운 사용을 위해 전사를 자동화하는 것을 고려 중입니다.</em>
+                </p>
+            </div>
+        </div>
+    </section>
+
+     <section id="video-examples" class="section section-videos" style="padding-top: 40px;">
+        <div class="container">
+            <h2 class="section-title">비디오 예시</h2>
+            <div class="demo-grid">
+                <div class="demo-item">
+                    <div class="demo-video" style="background-color: #f0f0f0; border-radius: 8px;">
+                        <video controls autoplay muted loop playsinline style="width: 100%; height: auto; display: block; border-radius: 8px;">
+                            <source src="videos/build a TTS model that rivals NotebookLM Podcast.mp4" type="video/mp4">
+                            브라우저가 비디오 태그를 지원하지 않습니다.
+                        </video>
+                    </div>
+                    <div class="demo-info"><h3>팟캐스트 품질 TTS</h3><p>팟캐스트 생성 가능성 시연.</p></div>
+                </div>
+                <div class="demo-item">
+                    <div class="demo-video" style="background-color: #f0f0f0; border-radius: 8px;">
+                        <video controls autoplay muted loop playsinline style="width: 100%; height: auto; display: block; border-radius: 8px;">
+                            <source src="videos/Dia is a 1.6B parameter text to speech model .mp4" type="video/mp4">
+                            브라우저가 비디오 태그를 지원하지 않습니다.
+                        </video>
+                    </div>
+                    <div class="demo-info"><h3>모델 소개 (Dia 1.6B TTS)</h3><p>16억 파라미터 모델 강조.</p></div>
+                </div>
+                <div class="demo-item">
+                     <div class="demo-video" style="background-color: #f0f0f0; border-radius: 8px;">
+                        <video controls autoplay muted loop playsinline style="width: 100%; height: auto; display: block; border-radius: 8px;">
+                            <source src="videos/nari-labsdia A TTS model capable of generating ultra-realistic dialogue in one pass..mp4" type="video/mp4">
+                            브라우저가 비디오 태그를 지원하지 않습니다.
+                        </video>
+                    </div>
+                    <div class="demo-info"><h3>초현실적인 대화</h3><p>단일 패스 생성 시연.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="section section-how-it-works">
+      <div class="container">
+        <h2 class="section-title">작동 방식: 텍스트에서 현실적인 대화까지</h2>
+        <ol class="how-it-works-list">
+          <li>
+            <h3>1. 스크립트 준비</h3>
+            <p>변환하려는 텍스트를 작성하거나 붙여넣으세요. 문장 앞에 <code>[S1]</code>, <code>[S2]</code>와 같은 간단한 태그를 사용하여 다른 화자 음성을 할당하세요. <code>(웃음)</code> 또는 <code>(기침)</code>과 같은 비언어적 신호를 포함하여 현실감을 더할 수도 있습니다.</p>
+          </li>
+          <li>
+            <h3>2. (선택 사항) 오디오 프롬프트 제공</h3>
+            <p>특정 음성을 복제하거나 감정적인 톤을 안내하려면 짧은 오디오 샘플(5-15초)을 업로드하고 해당 샘플의 정확한 전사(화자 태그 포함)를 입력의 기본 스크립트 앞에 추가하세요.</p>
+          </li>
+          <li>
+            <h3>3. 오디오 생성</h3>
+            <p>Dia 1.6B TTS 모델을 실행합니다(로컬 앱 또는 온라인 데모 사용). 모델은 전체 스크립트를 한 번에 처리하여 끊김 없는 대화를 생성합니다.</p>
+          </li>
+          <li>
+            <h3>4. 듣고 다운로드</h3>
+            <p>생성된 오디오를 직접 재생합니다. 출력은 자연스러운 억양, 리듬, 비언어적 신호까지 포착하여 초현실적인 청취 경험을 제공합니다. 프로젝트에 사용할 오디오 파일을 다운로드하세요.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="installation" class="section section-installation">
+        <div class="container">
+            <h2 class="section-title">설치 가이드</h2>
+            <div class="installation-content">
+                <div class="installation-tabs">
+                    <button class="installation-tab active" data-tab="windows">Windows</button>
+                    <button class="installation-tab" data-tab="linux">Linux</button>
+                    <button class="installation-tab" data-tab="online">온라인 데모</button>
+                </div>
+                <div class="installation-panel active" id="windows-panel">
+                    <div class="code-block">
+                        <pre><code>### Windows 설치
+
+1. 저장소 복제
+   git clone https://github.com/nari-labs/dia.git
+   cd dia
+
+2. 파이썬 가상 환경 생성 (Python 3.10 권장)
+   python -m venv venv
+   venv\Scripts\activate.bat
+
+3. 의존성 설치
+   python -m pip install --upgrade pip
+   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+   pip install -r requirements.txt
+
+4. 모델 가중치 다운로드
+   # 자동으로 다운로드되거나 Hugging Face에서 수동으로 다운로드할 수 있습니다.
+
+5. 애플리케이션 실행
+   python app.py</code></pre>
+                    </div>
+                </div>
+                <div class="installation-panel" id="linux-panel">
+                    <div class="code-block">
+                        <pre><code class="language-bash">### Linux / macOS 설치
+# Linux와 macOS의 단계는 일반적으로 동일합니다.
+
+# 전제 조건 확인: Python 3.8+, Git, CUDA 지원 GPU (GPU 사용 시).
+
+# 1. 저장소 복제
+git clone https://github.com/nari-labs/dia.git
+cd dia
+
+# --- 옵션 A (권장): uv 사용 ---
+# uv는 가상 환경과 의존성을 자동으로 처리합니다.
+# 아직 설치하지 않았다면 uv 설치: pip install uv
+uv run app.py
+
+# --- 옵션 B (수동): venv + pip 사용 ---
+# 수동 설정을 선호하는 경우:
+
+# 2. 가상 환경 생성 및 활성화 (Python 3.10 권장)
+python -m venv .venv
+source .venv/bin/activate
+
+# 3. 의존성 설치
+# (가상 환경이 활성화되어 있는지 확인)
+# pip 업데이트
+python -m pip install --upgrade pip
+
+# CUDA 버전에 맞는 PyTorch 설치 (https://pytorch.org/ 확인)
+# CUDA 12.1 예시:
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+# CPU 전용 예시 (느릴 수 있음):
+# pip install torch torchvision torchaudio
+
+# 기타 요구 사항 설치 (정확한 목록은 pyproject.toml 확인)
+pip install -r requirements.txt
+
+# 4. 애플리케이션 실행
+# ('dia' 디렉토리에 있고 환경이 활성화되어 있는지 확인)
+python app.py
+
+# --- 인터페이스 접속 ---
+# 브라우저를 열고 다음 주소로 이동: http://127.0.0.1:7860
+# (정확한 URL은 터미널 출력 확인)
+</code></pre>
+                    </div>
+                </div>
+                <div class="installation-panel" id="online-panel">
+                    <div class="code-block">
+                        <pre><code>### 온라인 데모 사용하기
+
+Hugging Face Spaces에서 Dia TTS를 직접 사용해 볼 수 있습니다:
+https://huggingface.co/spaces/nari-labs/Dia-1.6B
+
+1. 페이지 방문
+2. 텍스트 입력 (화자 지정을 위해 [S1], [S2] 등 태그 사용)
+3. (선택 사항) 오디오 프롬프트 업로드
+4. 생성 버튼 클릭
+5. 출력 오디오 듣고 다운로드</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="technical" class="section section-paper">
+        <div class="container">
+            <h2 class="section-title">Dia 1.6B 기술 정보</h2>
+            <div class="paper-content">
+                <div class="paper-image">
+                    <img src="images/dia-tts.png" alt="Dia 1.6B TTS 아키텍처 다이어그램">
+                </div>
+                <div class="paper-info">
+                    <h3>Dia 1.6B - 초현실적인 대화 합성 모델</h3>
+                    <p>Dia TTS는 자연스러운 억양, 리듬, 감정을 담아 사람과 유사한 음성을 생성하는 16억 파라미터의 최첨단 텍스트 음성 변환 모델입니다. 엔터프라이즈급 GPU에서는 실시간으로 오디오를 생성할 수 있으며, A4000 GPU는 초당 약 40 토큰을 생성합니다 (86 토큰은 1초 분량의 오디오에 해당).</p>
+                    <p>전체 버전을 실행하려면 약 10GB의 VRAM이 필요합니다. 저사양 하드웨어에서의 접근성을 높이기 위해 양자화된 버전이 향후 업데이트될 예정입니다. (Dia 1.6B TTS)</p>
+                    <div class="paper-links">
+                        <a href="https://github.com/nari-labs/dia" class="btn secondary" target="_blank"><i class="fab fa-github"></i> GitHub 저장소</a>
+                        <a href="https://huggingface.co/spaces/nari-labs/Dia-1.6B" class="btn primary" target="_blank"><i class="fas fa-globe"></i> 온라인 데모</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="images/favicon.svg" alt="Dia TTS 로고">
+                    <h2>Dia TTS</h2>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h3>프로젝트</h3>
+                        <ul>
+                            <li><a href="#overview">개요</a></li>
+                            <li><a href="#features">특징</a></li>
+                            <li><a href="#demos">데모</a></li>
+                            <li><a href="#installation">설치</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>리소스</h3>
+                        <ul>
+                            <li><a href="https://github.com/nari-labs/dia" target="_blank">GitHub</a></li>
+                            <li><a href="https://huggingface.co/spaces/nari-labs/Dia-1.6B" target="_blank">Hugging Face</a></li>
+                            <li><a href="https://tally.so/r/meokbo" target="_blank">Nari Labs</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Dia TTS. 초현실적인 대화 생성을 위한 AI 음성 모델</p>
+                <p class="footer-disclaimer">
+                  본 웹사이트는 AI 애호가들이 만든 독립적인 팬 프로젝트입니다.<br> 공식 Dia TTS 팀 또는 Nari Labs와 제휴, 보증 또는 관련이 없습니다.
+                </p>
+                <div class="footer-lang-switch">
+                  <a href="index.html">EN</a> |
+                  <a href="de.html">DE</a> |
+                  <a href="es.html">ES</a> |
+                  <a href="fr.html">FR</a> |
+                  <a href="ja.html">JA</a> |
+                  <a href="kr.html" class="active">KR</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/seo-animations.js" defer></script>
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <script>
+    // Add iframe loading logic if needed, similar to index.html
+    document.addEventListener('DOMContentLoaded', function() {
+        let countdown = 3;
+        const countdownEl = document.getElementById('countdown');
+        const loader = document.getElementById('iframe-loader');
+        const iframe = document.getElementById('main-iframe');
+        if (countdownEl && loader && iframe) { // Check if elements exist
+            const interval = setInterval(function() {
+                countdown--;
+                countdownEl.textContent = countdown;
+                if (countdown <= 0) {
+                    clearInterval(interval);
+                    loader.style.display = 'none';
+                    iframe.style.visibility = 'visible';
+                }
+            }, 1000);
+        }
+
+        // Installation tabs logic
+        const tabs = document.querySelectorAll('.installation-tab');
+        const panels = document.querySelectorAll('.installation-panel');
+        tabs.forEach((tab) => {
+            tab.addEventListener('click', function () {
+                tabs.forEach(t => t.classList.remove('active'));
+                panels.forEach(p => p.classList.remove('active'));
+                tab.classList.add('active');
+                const panelId = tab.getAttribute('data-tab') + '-panel';
+                const panel = document.getElementById(panelId);
+                if(panel) panel.classList.add('active');
+                if (tab.textContent.trim().toLowerCase().includes('online') || tab.textContent.trim().includes('온라인')) {
+                  const anchor = document.getElementById('online-run-iframe-anchor');
+                  if (anchor) {
+                    anchor.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                  }
+                }
+            });
+        });
+    });
+    </script>
+</body>
+</html> 

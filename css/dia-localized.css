@@ -1,0 +1,26 @@
+html {
+  scroll-behavior: smooth;
+}
+
+.code-block pre,
+.code-block pre code {
+  color: #fff;
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.demo-item {
+  border-radius: 12px;
+  overflow: visible;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.demo-video video {
+  width: 100%;
+  height: auto;
+  display: block;
+}

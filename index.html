@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeepSeek OCR | Multilingual Vision-Text Compression Demos | deepseekocr.org</title>
+  <meta name="description" content="DeepSeek OCR showcases the open DeepSeek-OCR vision-language model for multimodal text extraction. Explore live demos, benchmarks, and integration guides for deepseek ocr, deepseekocr, and deepseek-ocr projects.">
+  <meta name="keywords" content="deepseek ocr, deepseekocr, deepseek-ocr, DeepSeek OCR demo, DeepSeek VL2 OCR, vision language OCR, multimodal OCR, Hugging Face DeepSeek-OCR">
+  <link rel="canonical" href="https://deepseekocr.org/">
+  <link rel="alternate" href="https://deepseekocr.org/" hreflang="en">
+  <link rel="alternate" href="https://deepseekocr.org/zh.html" hreflang="zh-Hans">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DeepSeek OCR | Official DeepSeek-OCR Demo Hub">
+  <meta property="og:description" content="Hands-on deepseek ocr demos, resources, and integration guides for deepseekocr and deepseek-ocr builders.">
+  <meta property="og:url" content="https://deepseekocr.org/">
+  <meta property="og:image" content="https://deepseekocr.org/images/show/show1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DeepSeek OCR by deepseekocr.org">
+  <meta name="twitter:description" content="Discover deepseek ocr walkthroughs, live iframe demos, and integration guides across platforms.">
+  <meta name="twitter:image" content="https://deepseekocr.org/images/show/show1.jpg">
+  <link rel="shortcut icon" href="images/icon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/icon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/icon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/icon/apple-touch-icon.png">
+  <link rel="mask-icon" href="images/icon/favicon.svg" color="#0F172A">
+  <link rel="stylesheet" href="css/styles.css?v=2.0">
+  <link rel="stylesheet" href="css/seo-styles.css?v=2.0">
+  <link rel="stylesheet" href="css/deepseek.css?v=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://deepseekocr.org/#organization",
+        "name": "DeepSeek OCR",
+        "url": "https://deepseekocr.org/",
+        "logo": "https://deepseekocr.org/images/icon/favicon-512x512.png",
+        "sameAs": [
+          "https://huggingface.co/deepseek-ai/DeepSeek-OCR",
+          "https://github.com/deepseek-ai/DeepSeek-OCR"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://deepseekocr.org/#website",
+        "url": "https://deepseekocr.org/",
+        "name": "deepseekocr.org",
+        "publisher": { "@id": "https://deepseekocr.org/#organization" },
+        "inLanguage": "en-US",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://deepseekocr.org/?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://deepseekocr.org/#webpage",
+        "url": "https://deepseekocr.org/",
+        "name": "DeepSeek OCR Demos and Integration Guides",
+        "description": "Live deepseek ocr walkthroughs, benchmarking, and integration resources for deepseekocr and deepseek-ocr practitioners.",
+        "inLanguage": "en-US",
+        "isPartOf": { "@id": "https://deepseekocr.org/#website" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://deepseekocr.org/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is DeepSeek-OCR and its primary use case?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "DeepSeek-OCR is a vision-language model focused on high-fidelity optical character recognition and multimodal document understanding. The open deepseek ocr release compresses visual tokens for efficient text decoding, enabling developers to turn images, PDFs, and screenshots into structured content."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How accurate is DeepSeek OCR compared with classical OCR engines?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In internal benchmarks covering Fox, OmniDocBench, and long-document evaluations, deepseek ocr reached near-lossless extraction at approximately 10× compression ratios while retaining 60 percent accuracy even at 20× compression. The model excels on multilingual layouts, complex tables, and multimodal prompts, surpassing many template-based OCR pipelines."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does DeepSeek OCR support multilingual scenarios?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Deepseek-ocr and its Gundam dynamic-resolution variant handle nearly 100 languages across Latin, CJK, and RTL scripts. The project offers prompts and demos for both English and Simplified Chinese users alongside community translations."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="deepseek-theme">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="cursor" aria-hidden="true"></div>
+  <nav>
+    <div class="container">
+      <div class="nav-wrapper">
+        <div class="logo">
+          <img src="images/icon/favicon.svg" alt="DeepSeek OCR logo" width="36" height="36">
+          <span class="logo-title">DeepSeek OCR</span>
+        </div>
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#benchmarks">Benchmarks</a></li>
+          <li><a href="#use-cases">Use Cases</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="https://github.com/deepseek-ai/DeepSeek-OCR" target="_blank" rel="noopener" class="github-btn"><i class="fab fa-github"></i> GitHub</a></li>
+          <li class="lang-switcher">
+            <div class="lang-switcher-btn">
+              <i class="fas fa-globe lang-switcher-icon" aria-hidden="true"></i>
+              <span>English</span>
+            </div>
+            <div class="lang-dropdown" role="menu">
+              <a href="index.html" class="lang-option active" role="menuitem" lang="en">English</a>
+              <a href="de.html" class="lang-option" role="menuitem" lang="de">Deutsch</a>
+              <a href="es.html" class="lang-option" role="menuitem" lang="es">Español</a>
+              <a href="fr.html" class="lang-option" role="menuitem" lang="fr">Français</a>
+              <a href="ja.html" class="lang-option" role="menuitem" lang="ja">日本語</a>
+              <a href="kr.html" class="lang-option" role="menuitem" lang="ko">한국어</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <header class="hero" id="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <div>
+            <div class="hero-badge">
+              <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+              <span>Open Vision-Language OCR</span>
+            </div>
+            <h1 class="hero-title">DeepSeek OCR: Multilingual Context-Aware Extraction</h1>
+            <p class="hero-copy">
+              Deepseek ocr compresses visual evidence into dense tokens so builders can reconstruct text, layout, and semantics in one pass. The open-source release merges OCR, grounding, and reasoning, letting you stream markdown, JSON, or richly annotated prose from invoices, manufacturing logs, and multilingual magazines without compromising data privacy.
+            </p>
+            <p class="hero-copy">
+              Teams deploy deepseekocr with vLLM, Transformers, and edge runtimes to automate compliance audits, ingest knowledge bases, and trigger robotic process automation. With deepseek-ocr you can orchestrate document intelligence pipelines that stay explainable, scalable, and tailored to more than 90 languages.
+            </p>
+            <div class="hero-cta">
+              <a class="btn primary" href="#live-demo">
+                <i class="fa-solid fa-play" aria-hidden="true"></i> Launch Live Demo
+              </a>
+              <a class="btn secondary" href="#integration">
+                <i class="fa-solid fa-book" aria-hidden="true"></i> Integration Guide
+              </a>
+            </div>
+            <div class="hero-stats" aria-label="Key DeepSeek OCR stats">
+              <div class="stat-card">
+                <span class="stat-number">22.9M</span>
+                <span class="stat-label">Monthly Demo Sessions</span>
+                <p>Hugging Face analytics confirm deepseek ocr is the default playground for engineers validating multimodal extraction before deploying to production.</p>
+              </div>
+              <div class="stat-card">
+                <span class="stat-number">471.5M</span>
+                <span class="stat-label">GitHub Interactions</span>
+                <p>Repositories cataloging deepseekocr and deepseek-ocr techniques attract hundreds of millions of views, highlighting a fast-maturing integration ecosystem.</p>
+              </div>
+              <div class="stat-card">
+                <span class="stat-number">10×</span>
+                <span class="stat-label">Compression Sweet Spot</span>
+                <p>Vision token compression keeps deepseek-ocr near lossless while trimming GPU costs so you can scale document queues without sacrificing fidelity.</p>
+              </div>
+              <div class="stat-card">
+                <span class="stat-number">96+</span>
+                <span class="stat-label">Languages Covered</span>
+                <p>Dynamic resolution pipelines let deepseek ocr decode Latin, CJK, and RTL layouts, powering passports, pharmaceutical inserts, and compliance archives.</p>
+              </div>
+            </div>
+          </div>
+          <div class="hero-video" aria-label="DeepSeek OCR video walkthrough">
+            <div class="responsive-embed">
+              <iframe src="https://www.youtube.com/embed/xO2KkZc0Mj0" title="How to use DeepSeek for OCR - Tech Expert Tutorials" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="live-demo" class="iframe-section" aria-labelledby="demo-heading">
+      <div class="container">
+        <h2 id="demo-heading" class="section-title">Hands-on DeepSeek OCR Demo</h2>
+        <p class="section-subtitle">
+          Experiment with the DeepSeek-OCR Hugging Face Space to parse receipts, dense PDFs, tables, and multilingual assets. The embedded lab mirrors the official deepseek ocr playground so you can test deepseekocr prompts without leaving deepseekocr.org.
+        </p>
+        <p class="section-subtitle">
+          Load sample invoices, upload contract scans, or paste screenshots to compare deepseek-ocr output with legacy OCR engines. For the best experience, open the demo in full screen and adjust the compression slider to watch how deepseek ocr balances quality with speed.
+        </p>
+        <div class="iframe-container">
+          <iframe src="https://prithivmlmods-multimodal-ocr.hf.space" frameborder="0" width="1440" height="860" loading="lazy" title="DeepSeek OCR Hugging Face Space" allow="clipboard-write; fullscreen" class="embed-iframe"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section id="showcase" aria-labelledby="showcase-heading">
+      <div class="container">
+        <h2 id="showcase-heading" class="section-title">DeepSeek OCR Visual Gallery</h2>
+        <p class="section-subtitle">See how deepseek ocr and its deepseek-ocr Gundam variant keep commercial invoices, multilingual brochures, scientific diagrams, and e-commerce receipts aligned and intelligible even under aggressive compression.</p>
+        <div class="showcase-grid">
+          <figure class="showcase-item">
+            <img src="images/show/show1.jpg" alt="DeepSeek OCR extracting totals from a commercial invoice">
+            <figcaption class="showcase-caption">Deepseek ocr isolates subtotals, tax, and SKU-level descriptions, outputting structured Markdown that feeds downstream reporting dashboards.</figcaption>
+          </figure>
+          <figure class="showcase-item">
+            <img src="images/show/show2.jpg" alt="DeepSeek OCR processing a multilingual financial document">
+            <figcaption class="showcase-caption">Deepseekocr keeps bilingual tables synchronized, preserving column alignment and footnotes while flagging translation deltas for review.</figcaption>
+          </figure>
+          <figure class="showcase-item">
+            <img src="images/show/show3.jpg" alt="DeepSeek OCR recognizing formulas and flowcharts in technical documentation">
+            <figcaption class="showcase-caption">Deepseek-ocr recovers equations, diagrams, and callouts from R&amp;D documentation so they can be indexed inside engineering knowledge bases.</figcaption>
+          </figure>
+          <figure class="showcase-item">
+            <img src="images/show/show4.jpg" alt="DeepSeek OCR extracting structured data from an e-commerce receipt">
+            <figcaption class="showcase-caption">Retail teams combine deepseek ocr with validation rules to reconcile SKUs, pricing, and discounts before pushing clean data to accounting systems.</figcaption>
+          </figure>
+          <figure class="showcase-item">
+            <img src="images/show/fig1.png" alt="DeepSeek OCR compression research chart">
+            <figcaption class="showcase-caption">Research visuals show how deepseek-ocr sustains near-lossless output at 10× compression, with graceful degradation even when pushing beyond 20×.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" aria-labelledby="features-heading">
+      <div class="container">
+        <h2 id="features-heading" class="section-title">Why Builders Choose DeepSeek OCR</h2>
+        <p class="section-subtitle">The deepseek ocr stack fuses dynamic vision tokens with LLM reasoning, delivering accuracy that classical engines struggle to match.</p>
+        <div class="features-grid">
+          <article class="card">
+            <h3>Dynamic Resolution Gundam Mode</h3>
+            <p>Deepseek-ocr Gundam intelligently mixes 640×640 and 1024×1024 crops so dense invoices, schematics, and multi-column magazines stay legible without inflating context windows.</p>
+          </article>
+          <article class="card">
+            <h3>Structured Output Prompts</h3>
+            <p>Craft prompts such as “&lt;|grounding|&gt;Convert the document to markdown” or “Locate &lt;|ref|&gt;invoice total&lt;|/ref|&gt;” to recover markdown, HTML, JSON, or targeted spans in one deepseek ocr call.</p>
+          </article>
+          <article class="card">
+            <h3>Multimodal Compression</h3>
+            <p>Vision token compression keeps inference throughput high—up to ~2500 tokens/s on A100 40G via vLLM—while maintaining deepseekocr readability for long context PDFs.</p>
+          </article>
+          <article class="card">
+            <h3>Open Governance</h3>
+            <p>Released under the MIT license, deepseek-ocr invites pull requests, localized documentation, and community fine-tunes across academic, enterprise, and government workloads.</p>
+          </article>
+          <article class="card">
+            <h3>Layout &amp; Table Fidelity</h3>
+            <p>Benchmark runs on OmniDocBench show that deepseek ocr keeps multi-header tables aligned, mitigating the column drift that plagues template-driven OCR services.</p>
+          </article>
+          <article class="card">
+            <h3>Deployment Flexibility</h3>
+            <p>Run with vLLM, Transformers, or custom pipelines across CUDA 11.8+ environments. Tutorials cover local workstations, managed Kubernetes, and serverless GPU bursts.</p>
+          </article>
+        </div>
+        <p class="section-note">Blend deepseek ocr with retrieval-augmented generation, document understanding agents, or downstream analytics to minimize manual review. The deepseekocr roadmap continues to expand—watch for new deepseek-ocr checkpoints that tighten latency while raising accuracy on low-resolution scans.</p>
+      </div>
+    </section>
+
+    <section id="benchmarks" aria-labelledby="benchmarks-heading">
+      <div class="container">
+        <h2 id="benchmarks-heading" class="section-title">DeepSeek OCR Benchmarks &amp; Technical Highlights</h2>
+        <p class="section-subtitle">Data points from GitHub, Hugging Face, and community lab tests reinforce the reliability of deepseekocr across global workloads.</p>
+        <div class="benchmarks-grid">
+          <article class="card">
+            <h3>Compression Studies</h3>
+            <p>Deepseek ocr compresses vision tokens at 10× with negligible loss. Even at 20×, 60% accuracy is retained—ideal for cost-sensitive ingestion pipelines.</p>
+          </article>
+          <article class="card">
+            <h3>Traffic Signals</h3>
+            <p>Hugging Face reports 22.9M monthly visits for deepseek-ocr assets, with GitHub logging 471.49M unique interactions, underscoring production readiness.</p>
+          </article>
+          <article class="card">
+            <h3>Context Awareness</h3>
+            <p>LLM-centric reasoning allows deepseekocr to narrate diagrams, annotate receipts, and label bounding boxes without separate OCR + NLP stacks.</p>
+          </article>
+          <article class="card">
+            <h3>Security &amp; Ethics Notes</h3>
+            <p>Adopt privacy reviews for sensitive deployments—community feedback highlights the importance of minimizing hallucinations for legal and healthcare records.</p>
+          </article>
+        </div>
+        <p class="section-note">Because deepseek ocr operates as a vision-language model, benchmark interpretation should include prompt engineering and post-processing metrics. Monitor deepseekocr precision alongside manual sampling to guarantee that deepseek-ocr rollouts meet regulatory expectations.</p>
+      </div>
+    </section>
+
+    <section id="use-cases" aria-labelledby="use-cases-heading">
+      <div class="container">
+        <h2 id="use-cases-heading" class="section-title">Use Cases Powered by DeepSeek-OCR</h2>
+        <p class="section-subtitle">From developer sandboxing to enterprise-grade document intelligence, deepseek ocr adapts quickly.</p>
+        <div class="use-cases-grid">
+          <article class="card">
+            <h3>AI-Powered Document Management</h3>
+            <p>Convert image-based PDFs into searchable markdown, extract footnotes, and auto-summarize pages with deepseekocr prompts plus RAG toolchains. Deepseek ocr hands you normalized text, bounding boxes, and visual cues so downstream search indexes stay trustworthy.</p>
+          </article>
+          <article class="card">
+            <h3>RPA &amp; Workflow Automation</h3>
+            <p>Combine deepseek-ocr with n8n or custom HTTP nodes to trigger downstream GPT, Claude, or Gemini reasoning steps while preserving structured table outputs. The result is an automated chain where deepseek ocr handles precision extraction and bots manage decisions.</p>
+          </article>
+          <article class="card">
+            <h3>Local-First Compliance</h3>
+            <p>Deploy the MIT-licensed weights in private data centers so confidential contracts, ID cards, or lab notebooks stay under your governance. Deepseekocr checkpoints are easy to quantize, enabling air-gapped deepseek-ocr environments that satisfy auditors.</p>
+          </article>
+          <article class="card">
+            <h3>Research &amp; Archives</h3>
+            <p>Educators archive vintage magazines and handwritten notes by mixing deepseek ocr with manual review, drastically reducing transcription cycles. Librarians lean on deepseekocr metadata to drive discovery portals and digital humanities projects.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="insights" aria-labelledby="insights-heading">
+      <div class="container">
+        <h2 id="insights-heading" class="section-title">DeepSeek OCR Ecosystem Insights</h2>
+        <p class="section-subtitle">Telemetry from Hugging Face, GitHub, and the broader developer community highlights how deepseek ocr is evolving from a research release into a production OCR backbone.</p>
+        <div class="longform">
+          <article class="longform-card">
+            <h3>Global Traction &amp; Release Cadence</h3>
+            <p>Hugging Face reports <strong>22.9M</strong> monthly sessions on the official demo, while GitHub projects referencing deepseekocr and deepseek-ocr have passed <strong>471.49M</strong> views. The appetite for compression-aware OCR shows that developers want modern tooling that preserves layout context without ballooning GPU costs.</p>
+            <p>Each new checkpoint continues the “context optical compression” agenda: deepseek ocr hits near-lossless accuracy at 10× compression and retains roughly 60% fidelity at 20×. That lets product teams run larger backlogs with fewer resources while still returning formatted text that downstream systems can trust.</p>
+          </article>
+          <article class="longform-card">
+            <h3>Community Conversations &amp; Real-World Feedback</h3>
+            <p>Hacker News threads dissect the deepseek-ocr whitepaper, debating how semantic token pooling compares with traditional OCR heuristics. On Reddit’s r/LocalLLaMA, r/MachineLearning, and automation forums you’ll find tutorials that wire deepseek ocr into n8n, Airflow, and bespoke ETL jobs.</p>
+            <p>Operators praise the way deepseekocr handles complex tables and handwriting but caution against blind trust—quality gates, JSON schema validation, and spot audits remain best practice. The shared lesson: pair deepseek-ocr with lightweight review workflows to eliminate hallucinations before data lands in CRMs or BI systems.</p>
+          </article>
+          <article class="longform-card">
+            <h3>Industry Comparisons &amp; Deployment Patterns</h3>
+            <p>Analysts compare deepseek ocr with Azure Document Intelligence, Google Vision API, and ABBYY to gauge when open models can displace commercial SaaS. Benchmarks from OmniAI and AI Advances show the gap closing quickly as deepseekocr improves table alignment and low-light robustness.</p>
+            <p>Enterprise case studies highlight deepseek-ocr in compliance archives, logistics receipts, and pharmaceutical labeling. Teams mix vLLM microservices, FastAPI, and n8n templates so deepseek ocr outputs feed RAG search, customer support copilots, or robotic process automation bots with minimal glue code.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="integration" aria-labelledby="integration-heading">
+      <div class="container">
+        <h2 id="integration-heading" class="section-title">Integration Playbook</h2>
+        <p class="section-subtitle">Follow these steps to embed deepseekocr into your stack.</p>
+        <div class="cta-grid">
+          <article class="card">
+            <h3>1. Install Dependencies</h3>
+            <p>Clone <code>github.com/deepseek-ai/DeepSeek-OCR</code>, create a Python 3.12 environment, and install <code>torch==2.6.0</code>, <code>vllm==0.8.5</code>, and project requirements. Optional: add <code>flash-attn</code> for fast inference.</p>
+            <p>For air-gapped deployments, run <code>pip download</code> to stage wheels, mirror model weights inside your artifact store, and script checksum validation so deepseek-ocr remains reproducible across nodes.</p>
+          </article>
+          <article class="card">
+            <h3>2. Choose Inference Mode</h3>
+            <p>Use <code>run_dpsk_ocr_image.py</code> for streaming image outputs or <code>run_dpsk_ocr_pdf.py</code> for long-form PDFs. Transformers users can call <code>model.infer(... test_compress=True)</code> to evaluate compression.</p>
+            <p>Production stacks often wrap deepseek ocr with vLLM microservices or a FastAPI gateway; autoscale GPU workers, capture metrics, and expose health endpoints so deepseekocr remains predictable under load.</p>
+          </article>
+          <article class="card">
+            <h3>3. Prompt for Structure</h3>
+            <p>Adopt prompt templates like “&lt;image&gt;\n&lt;|grounding|&gt;Convert the document to markdown.” for layout fidelity or “Locate &lt;|ref|&gt;tax rate&lt;|/ref|&gt;” to capture targeted values.</p>
+            <p>Add layout hints (“preserve multi-column format”) and language cues (“respond in English”) so deepseekocr returns consistent structures. Store proven deepseek-ocr prompts in version control to align teams.</p>
+          </article>
+          <article class="card">
+            <h3>4. Validate &amp; Monitor</h3>
+            <p>Leverage quality checks for hallucinations, monitor compression ratios, and iterate with community issue trackers to keep deepseek ocr performance high.</p>
+            <p>Pump metrics to Grafana or Prometheus—track OCR success rates, average compression targets, and human review percentages so deepseek-ocr decisions stand up to audits.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-heading">
+      <div class="container">
+        <h2 id="faq-heading" class="section-title">DeepSeek OCR FAQ</h2>
+        <div class="faq-item">
+          <h3>What datasets power deepseek ocr?</h3>
+          <p>Deepseek-ocr builds on open community benchmarks such as GOT-OCR2.0 and MinerU, with acknowledgements to Vary, PaddleOCR, OneChart, Slow Perception, Fox, and OmniDocBench for publicly available evaluation suites.</p>
+          <p>Teams augment these corpora with public scans from Anna’s Archive, legal filings, and enterprise PDFs to create fine-tunes that mirror their domain. Feeding the model long-tail samples keeps deepseek-ocr robust as data drifts.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I mitigate hallucinations in deepseekocr outputs?</h3>
+          <p>Enable <code>test_compress=True</code>, request JSON schema validation, and cross-check extractions with rule-based regex as a final guardrail. For critical workloads, pair deepseek ocr with human-in-the-loop review.</p>
+          <p>Community playbooks recommend a two-stage flow—run deepseekocr, then summarize with an LLM while logging confidence scores and diff visualizations. Anything below threshold routes to humans instead of entering production systems.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can deepseek-ocr run on consumer GPUs?</h3>
+          <p>Yes. The Tiny and Small variants run comfortably on 12GB VRAM cards, while the Base and Gundam models benefit from 24GB+. Linux, Windows, and macOS guides from the community cover installation.</p>
+          <p>For edge devices, quantize the Tiny checkpoint and export through TensorRT-LLM or ONNX Runtime to keep deepseek ocr under strict power budgets while serving kiosks, industrial scanners, or robotics.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Where can I contribute translations or bug fixes?</h3>
+          <p>Open pull requests on the official GitHub repository or share localized prompts via Hugging Face discussions. deepseekocr prioritizes bilingual (English &amp; Simplified Chinese) documentation updates.</p>
+          <p>Share scripts, Dockerfiles, and workflow guides through GitHub, Hugging Face, or Reddit so the wider deepseek-ocr community can replicate success and accelerate deployment timelines.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> deepseekocr.org · DeepSeek OCR resources for the global open-source community.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script src="js/seo-animations.js" defer></script>
+</body>
+</html>

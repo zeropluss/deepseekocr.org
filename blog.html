@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepSeek OCR Blog | Tutorials, Benchmarks, and Release Notes</title>
+    <meta name="description" content="Read the latest DeepSeek OCR tutorials, benchmark analyses, and release updates curated by DeepSeekOCR.org." />
+    <meta name="keywords" content="DeepSeek OCR blog, deepseek-ocr tutorials, vision language benchmarks, document AI news" />
+    <link rel="canonical" href="https://deepseekocr.org/blog.html" />
+
+    <!-- Favicon and Touch Icons -->
+    <link rel="shortcut icon" href="images/icon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="images/icon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="images/icon/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="images/icon/apple-touch-icon.png" />
+    <link rel="mask-icon" href="images/icon/favicon.svg" color="#0F172A" />
+
+    <link rel="stylesheet" href="css/styles.css?v=2.0">
+    <link rel="stylesheet" href="css/seo-styles.css?v=2.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        .blog-hero {
+            background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+            padding: 6rem 0 4rem;
+            text-align: center;
+            color: white;
+        }
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .blog-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .blog-card h3 {
+            margin-bottom: 0.75rem;
+        }
+        .blog-card p {
+            flex: 1;
+        }
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            opacity: 0.75;
+            margin-bottom: 1rem;
+        }
+        .blog-card a {
+            color: #38bdf8;
+            font-weight: 600;
+        }
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        .tag {
+            background: rgba(14, 165, 233, 0.15);
+            color: #bae6fd;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+        }
+        .newsletter-box {
+            margin: 4rem 0;
+            padding: 2.5rem;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.15), rgba(99, 102, 241, 0.15));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            text-align: center;
+        }
+        .newsletter-box input {
+            width: 100%;
+            max-width: 320px;
+            padding: 0.75rem 1rem;
+            border-radius: 999px;
+            border: none;
+            margin: 1rem 0;
+        }
+        .newsletter-box button {
+            background: #0ea5e9;
+            border: none;
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .resource-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        .resource-card h4 {
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="cursor"></div>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="container">
+            <div class="logo">
+                <img src="images/icon/favicon.svg" alt="DeepSeek OCR logo" width="36" height="36">
+                <span style="font-size: 1.5rem; font-weight: bold; color: inherit;">DeepSeek OCR</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/about.html">About</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+                <li><a href="/blog.html" class="active">Blog</a></li>
+                <li><a href="https://github.com/deepseek-ai/DeepSeek-OCR" class="github-btn" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></li>
+            </ul>
+            <div class="menu-toggle" aria-label="Toggle navigation" role="button">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="blog-hero">
+        <div class="container">
+            <h1>DeepSeek OCR Insights</h1>
+            <p class="lead">Interpretability, benchmarks, and deployment stories from the front lines of multimodal document intelligence.</p>
+            <div class="tag-list" aria-label="Popular tag filters">
+                <span class="tag">Benchmarks</span>
+                <span class="tag">Tutorial</span>
+                <span class="tag">Release Notes</span>
+                <span class="tag">Community</span>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <div class="container">
+            <section class="section">
+                <h2>Latest posts</h2>
+                <div class="blog-grid">
+                    <article class="blog-card">
+                        <div>
+                            <div class="blog-meta">
+                                <span>Jan 22, 2025</span>
+                                <span>10 min read</span>
+                            </div>
+                            <h3>Scaling DeepSeek OCR with Token Compression v2</h3>
+                            <p>We walk through the new vision token compressor released with DeepSeek OCR v1.1, share latency benchmarks across A100, L40S, and CPU-only environments, and publish configuration snippets for Triton Inference Server.</p>
+                        </div>
+                        <a href="https://github.com/deepseek-ai/DeepSeek-OCR/discussions" target="_blank" rel="noopener">Read the guide</a>
+                    </article>
+                    <article class="blog-card">
+                        <div>
+                            <div class="blog-meta">
+                                <span>Jan 15, 2025</span>
+                                <span>8 min read</span>
+                            </div>
+                            <h3>Building Multilingual QA Pipelines with DeepSeek OCR + DeepSeek-VL2</h3>
+                            <p>Discover how teams combine the OCR backbone with reasoning models to answer structured questions from receipts, lab reports, and handwritten forms in 90+ languages.</p>
+                        </div>
+                        <a href="https://huggingface.co/spaces/deepseek-ai/DeepSeek-OCR" target="_blank" rel="noopener">Try the demo</a>
+                    </article>
+                    <article class="blog-card">
+                        <div>
+                            <div class="blog-meta">
+                                <span>Jan 8, 2025</span>
+                                <span>12 min read</span>
+                            </div>
+                            <h3>Auditing Data Sources and Responsible Usage</h3>
+                            <p>An overview of the datasets behind DeepSeek OCR, proposed red-teaming procedures, and guidance for enterprises handling regulated documents.</p>
+                        </div>
+                        <a href="/privacy.html">Review best practices</a>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>Starter resources</h2>
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <h4>Integration Playbook</h4>
+                        <p>End-to-end tutorial for serving DeepSeek OCR with vLLM, including autoscaling strategies and GPU memory calculators.</p>
+                        <a href="https://github.com/deepseek-ai/DeepSeek-OCR" target="_blank" rel="noopener">View on GitHub</a>
+                    </div>
+                    <div class="resource-card">
+                        <h4>Dataset Curation</h4>
+                        <p>Guidelines for preparing multilingual PDFs and scanned pages so the model captures layout, handwriting, and tabular data.</p>
+                        <a href="/about.html">Learn about the methodology</a>
+                    </div>
+                    <div class="resource-card">
+                        <h4>Community Calls</h4>
+                        <p>Monthly briefings where maintainers share roadmap updates, invite lightning talks, and gather feedback from production deployments.</p>
+                        <a href="/contact.html">Request an invite</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="newsletter-box" aria-labelledby="newsletter-heading">
+                <h2 id="newsletter-heading">Stay in the loop</h2>
+                <p>Subscribe for quarterly updates—major releases, security advisories, and curated multimodal research.</p>
+                <input type="email" placeholder="you@example.com" aria-label="Email address">
+                <button type="button">Subscribe</button>
+                <p style="margin-top: 1rem; font-size: 0.85rem; opacity: 0.75;">We send fewer than four emails a year and never sell your contact details.</p>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="images/icon/favicon.svg" alt="DeepSeek OCR logo">
+                    <h2>DeepSeek OCR</h2>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h3>Project</h3>
+                        <ul>
+                            <li><a href="/about.html">About</a></li>
+                            <li><a href="/contact.html">Contact</a></li>
+                            <li><a href="/blog.html">Blog</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Policies</h3>
+                        <ul>
+                            <li><a href="/privacy.html">Privacy Policy</a></li>
+                            <li><a href="/terms.html">Terms of Use</a></li>
+                            <li><a href="/sitemap.xml">Sitemap</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 DeepSeek OCR. Document intelligence for builders.</p>
+                <p class="footer-disclaimer">DeepSeekOCR.org is an independent resource hub and is not an official DeepSeek corporate site.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/seo-animations.js" defer></script>
+</body>
+</html>

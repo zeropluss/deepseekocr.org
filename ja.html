@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="Dia TTS, Dia 1.6B, Nari Labs Dia, Dia by Nari Labs, AI音声モデル, テキスト読み上げ, 音声合成, 対話合成, TTS, リアルな声生成, オープンソースTTS, Dia 1.6B TTS" />
+    <title>Dia 1.6B TTS – 対話のための超リアルなAI音声モデル | dia-tts.com</title>
+    <meta name="description" content="Dia 1.6B TTS – Nari Labsによるオープンソースの1.6Bパラメータテキスト読み上げモデル。自然な音声合成と表現豊かな対話生成を提供します。" />
+    <link rel="canonical" href="https://dia-tts.com/ja.html">
+    <!-- Favicon and Touch Icons -->
+    <link rel="shortcut icon" href="images/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
+    <link rel="mask-icon" href="images/favicon.svg" color="#8B5CF6" />
+    <script defer data-domain="dia-tts.com" src="https://click.pageview.click/js/script.js"></script>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NREFYP3DFG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-NREFYP3DFG');
+</script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://dia-tts.com/#website",
+          "url": "https://dia-tts.com/",
+          "name": "Dia TTS",
+          "publisher": { "@id": "https://dia-tts.com/#organization" },
+          "inLanguage": "ja-JP"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://dia-tts.com/#organization",
+          "name": "Dia TTS",
+          "url": "https://dia-tts.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://dia-tts.com/images/logo.svg"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://dia-tts.com/#webpage",
+          "url": "https://dia-tts.com/",
+          "name": "Dia 1.6B TTS: 超リアルなAI音声合成プラットフォーム",
+          "description": "Dia 1.6B TTSは革新的な1.6Bパラメータモデルを採用し、自然な音声合成と表現豊かな対話生成を可能にします。"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "ホーム",
+              "item": "https://dia-tts.com/"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="css/styles.css?v=1.4">
+    <link rel="stylesheet" href="css/seo-styles.css?v=1.4">
+    <link rel="stylesheet" href="css/dia-localized.css?v=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+<body>
+    <div class="cursor"></div>
+    <div class="hero">
+        <nav>
+            <div class="logo">
+                <img src="images/favicon.svg" alt="Dia TTS ロゴ">
+                <span style="font-size: 1.5rem; font-weight: bold; color: inherit;">Dia TTS</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#overview">概要</a></li>
+                <li><a href="#features">特徴</a></li>
+                <li><a href="#demos">デモ</a></li>
+                <li><a href="#installation">インストール</a></li>
+                <li><a href="#technical">技術情報</a></li>
+                <li><a href="https://github.com/nari-labs/dia" class="github-btn" target="_blank"><i class="fab fa-github"></i> GitHub</a></li>
+                <li class="lang-switcher">
+                    <div class="lang-switcher-btn">
+                        <i class="fas fa-globe lang-switcher-icon"></i>
+                        <span>日本語</span>
+                    </div>
+                    <div class="lang-dropdown">
+                        <a href="index.html" class="lang-option">English</a>
+                        <a href="de.html" class="lang-option">Deutsch</a>
+                        <a href="es.html" class="lang-option">Español</a>
+                        <a href="fr.html" class="lang-option">Français</a>
+                        <a href="ja.html" class="lang-option active">日本語</a>
+                        <a href="kr.html" class="lang-option">한국어</a>
+                    </div>
+                </li>
+            </ul>
+            <div class="menu-toggle">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </nav>
+        
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="glitch" data-text="Dia 1.6B TTS">Dia 1.6B TTS</h1>
+                <h2>対話のための超リアルなAI音声モデル</h2>
+                <p>Nari Labsによって開発されたオープンソースの1.6Bパラメータテキスト読み上げモデルで、自然なイントネーション、リズム、感情を持つ人間のような声を生成します。Dia 1.6B TTSをご覧ください。</p>
+                <div class="hero-buttons">
+                    <a href="#demos" class="btn primary">デモを聴く</a>
+                    <a href="#online-run-iframe-anchor" class="btn secondary">使ってみる</a>
+                </div>
+            </div>
+            <div class="hero-animation">
+                <div class="frame-container">
+                    <img src="images/a-new-tts-model-capable-of-generating-ultra-realistic-dialogue.webp" alt="Dia TTS ヒーローアニメーション" class="hero-gif" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="online-run-iframe-anchor" class="iframe-wrapper" style="display: flex; justify-content: center; align-items: center; position: relative; min-height: 900px; margin-bottom: 48px;">
+      <div id="iframe-loader" style="position: absolute; top:0; left:0; width:100%; height:100%; display:flex; justify-content:center; align-items:center; flex-direction:column; background:#fff; z-index:10;">
+        <lottie-player src="https://assets9.lottiefiles.com/packages/lf20_lk80fpsm.json" background="transparent" speed="1" style="width:150px; height:150px;" loop autoplay></lottie-player>
+        <p style="margin-top:10px;">読み込み中... <span id="countdown">3</span>秒</p>
+      </div>
+      <iframe id="main-iframe" src="https://app.dia-tts.com/" frameborder="0" width="1200" height="900" style="border-radius:12px; box-shadow:0 4px 24px rgba(0,0,0,0.08); visibility:hidden;" allow="clipboard-write; fullscreen"></iframe>
+    </div>
+
+    <section id="overview" class="section section-overview">
+        <div class="container">
+            <h2 class="section-title">Dia 1.6B TTSとは？</h2>
+            <div class="overview-content">
+                <div class="overview-text">
+                    <p>Dia 1.6B TTSは、超リアルな対話合成のために設計された最先端のAIテキスト読み上げモデルです。Nari Labsによって開発され、Apache 2.0ライセンスの下でリリースされたDia 1.6B TTSは、商用ソリューションに匹敵する自然で表現力豊かな音声出力を提供します。</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-comment-dots"></i> Dia 1.6B TTSを使用した自然なイントネーション、リズム、感情表現による音声合成</li>
+                        <li><i class="fas fa-microphone"></i> Dia 1.6B TTSによる複数話者での会話生成に最適化</li>
+                        <li><i class="fas fa-memory"></i> 10GB VRAMで実行可能な1.6Bパラメータモデル</li>
+                        <li><i class="fas fa-volume-up"></i> 音声プロンプトによる音声クローニング機能</li>
+                    </ul>
+                </div>
+                <div class="overview-image relative w-[1200px] h-[50px] overflow-hidden rounded-lg">
+                    <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover transform origin-center">
+                        <source src="videos/the fire example.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="section section-features">
+        <div class="container">
+            <h2 class="section-title">Dia 1.6B TTSの主な特徴</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-volume-up"></i></div>
+                    <h3>Dia 1.6B TTSによる優れた音声品質</h3>
+                    <p>Dia 1.6B TTSは、人間のようなイントネーション、リズム、感情を持つ信じられないほど自然な響きの声を生成します。高度なAIモデルは、人間の声と実質的に区別がつかない音声を生成します。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-comments"></i></div>
+                    <h3>Dia 1.6B TTS：複数話者サポート</h3>
+                    <p>テキスト内で[S1]や[S2]のような単純なタグを使用して、複数の話者との対話を簡単に作成し、Dia 1.6B TTSで一貫した自然な会話を維持します。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-clone"></i></div>
+                    <h3>Dia 1.6B TTSを使用した音声クローニング</h3>
+                    <p>オーディオプロンプト機能を使用して特定の声の特徴をクローンし、Dia 1.6B TTSでパーソナライズされた音声出力のために、複数の生成にわたって一貫した声のアイデンティティを可能にします。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-code-branch"></i></div>
+                    <h3>Dia 1.6B TTS：オープンソースモデル</h3>
+                    <p>Apache 2.0ライセンスの下でリリースされており、個人および商用目的での無料利用が可能です。Dia 1.6B TTSの完全なモデルウェイトとコードはGitHubで入手できます。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="demos" class="section section-demos">
+        <div class="container">
+            <h2 class="section-title">Dia 1.6B TTS オーディオデモ</h2>
+            <div class="demos-wrapper">
+                <div class="demo-content">
+                    <div class="demo-panel active" id="all-panel">
+                        <div class="demo-grid">
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/sample1.wav"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Dia 1.6B TTS：標準使用例 (サンプル1)</h3><p>Dia 1.6B TTSによる基本的な対話生成例。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/sample2.wav"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Dia 1.6B TTS：自然な会話 (サンプル2)</h3><p>Dia 1.6B TTSによるカジュアルなインタラクションのデモンストレーション。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/sample3.wav"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Dia 1.6B TTS：感情的な対話 (サンプル3)</h3><p>Dia 1.6B TTSを使用した表現力豊かで感情的な音声の例。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/sample4.wav"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Dia 1.6B TTS：非言語音 (サンプル4)</h3><p>Dia 1.6B TTSによって生成された咳、鼻をすする音、笑い声を含む。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/sample5.wav"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Dia 1.6B TTS：ラップ例 (サンプル5)</h3><p>Dia 1.6B TTSによるリズムとフローのデモンストレーション。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/sample6.mp3"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Dia 1.6B TTS：オーディオプロンプト機能 (サンプル6)</h3><p>Dia 1.6B TTSを使用した音声クローニングのためのオーディオプロンプト使用例。</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="demo-note">
+                    <em>注意：Dia 1.6B TTSでオーディオプロンプトを使用して高品質な出力を得るには、対応するスクリプトを入力テキストの前に付けてください。使いやすさ向上のための文字起こしの自動化が検討されています。</em>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="video-examples" class="section section-videos" style="padding-top: 40px;">
+        <div class="container">
+            <h2 class="section-title">Dia 1.6B TTS ビデオ例</h2>
+            <div class="demo-grid">
+                <div class="demo-item">
+                    <div class="demo-video" style="background-color: #f0f0f0; border-radius: 8px;">
+                        <video controls autoplay muted loop playsinline style="width: 100%; height: auto; display: block; border-radius: 8px;">
+                            <source src="videos/build a TTS model that rivals NotebookLM Podcast.mp4" type="video/mp4">
+                            お使いのブラウザはビデオタグをサポートしていません。
+                        </video>
+                    </div>
+                    <div class="demo-info"><h3>Dia 1.6B TTS：ポッドキャスト品質</h3><p>Dia 1.6B TTSを使用したポッドキャスト生成の可能性を示す。</p></div>
+                </div>
+                <div class="demo-item">
+                    <div class="demo-video" style="background-color: #f0f0f0; border-radius: 8px;">
+                        <video controls autoplay muted loop playsinline style="width: 100%; height: auto; display: block; border-radius: 8px;">
+                            <source src="videos/Dia is a 1.6B parameter text to speech model .mp4" type="video/mp4">
+                            お使いのブラウザはビデオタグをサポートしていません。
+                        </video>
+                    </div>
+                    <div class="demo-info"><h3>Dia 1.6B TTS：モデル紹介</h3><p>Dia 1.6B TTSの1.6Bパラメータモデルを強調。</p></div>
+                </div>
+                <div class="demo-item">
+                     <div class="demo-video" style="background-color: #f0f0f0; border-radius: 8px;">
+                        <video controls autoplay muted loop playsinline style="width: 100%; height: auto; display: block; border-radius: 8px;">
+                            <source src="videos/nari-labsdia A TTS model capable of generating ultra-realistic dialogue in one pass..mp4" type="video/mp4">
+                            お使いのブラウザはビデオタグをサポートしていません。
+                        </video>
+                    </div>
+                    <div class="demo-info"><h3>Dia 1.6B TTS：超リアルな対話</h3><p>Dia 1.6B TTSによるシングルパス生成のデモンストレーション。</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="section section-how-it-works">
+      <div class="container">
+        <h2 class="section-title">Dia 1.6B TTSの仕組み：テキストからリアルな対話へ</h2>
+        <ol class="how-it-works-list">
+          <li>
+            <h3>1. Dia 1.6B TTS用のスクリプトを準備する</h3>
+            <p>Dia 1.6B TTSに変換させたいテキストを記述またはペーストします。文の前に<code>[S1]</code>や<code>[S2]</code>のような簡単なタグを使用して、異なる話者の声を割り当てます。リアリズムを高めるために<code>(笑)</code>や<code>(咳)</code>のような非言語的なキューを含めることもできます。</p>
+          </li>
+          <li>
+            <h3>2. (オプション) Dia 1.6B TTS用のオーディオプロンプトを提供する</h3>
+            <p>特定の声をクローンしたり、感情的なトーンをDia 1.6B TTSでガイドするには、短いオーディオサンプル（5〜15秒）をアップロードし、その正確なトランスクリプト（話者タグ付き）を入力のメインスクリプトの前に付けます。</p>
+          </li>
+          <li>
+            <h3>3. Dia 1.6B TTSでオーディオを生成する</h3>
+            <p>Dia 1.6B TTSモデルを実行します（ローカルのアプリ経由、またはオンラインデモを使用）。モデルはスクリプト全体を1パスで処理し、シームレスな対話を生成します。</p>
+          </li>
+          <li>
+            <h3>4. Dia 1.6B TTSの出力を聴いてダウンロードする</h3>
+            <p>Dia 1.6B TTSから生成されたオーディオを直接再生します。出力は自然なイントネーション、リズム、さらには非言語的なキューも捉え、超リアルなリスニング体験を生み出します。プロジェクト用にオーディオファイルをダウンロードします。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="installation" class="section section-installation">
+        <div class="container">
+            <h2 class="section-title">Dia 1.6B TTS インストールガイド</h2>
+            <div class="installation-content">
+                <div class="installation-tabs">
+                    <button class="installation-tab active" data-tab="windows">Windows</button>
+                    <button class="installation-tab" data-tab="linux">Linux</button>
+                    <button class="installation-tab" data-tab="online">オンラインデモ</button>
+                </div>
+                <div class="installation-panel active" id="windows-panel">
+                    <div class="code-block">
+                        <pre><code>### Windowsでのインストール
+
+1. リポジトリをクローンする
+   git clone https://github.com/nari-labs/dia.git
+   cd dia
+
+2. Pythonの仮想環境を作成する（Python 3.10推奨）
+   python -m venv venv
+   venv\Scripts\activate.bat
+
+3. 依存関係をインストールする
+   python -m pip install --upgrade pip
+   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+   pip install -r requirements.txt
+
+4. モデルの重みをダウンロードする
+   # 自動的にダウンロードされるか、Hugging Faceから手動でダウンロードできます
+
+5. アプリケーションを起動する
+   python app.py</code></pre>
+                    </div>
+                </div>
+                <div class="installation-panel" id="linux-panel">
+                    <div class="code-block">
+                        <pre><code class="language-bash">### Linux / macOSでのインストール
+# 手順はLinuxとmacOSで基本的に同じです。
+
+# 前提条件を満たしていることを確認：Python 3.8+、Git、CUDA対応GPU（GPU使用の場合）。
+
+# 1. リポジトリをクローンする
+git clone https://github.com/nari-labs/dia.git
+cd dia
+
+# --- オプションA（推奨）：uvを使用 ---
+# uvは仮想環境と依存関係を自動的に処理します。
+# まだuvをインストールしていない場合：pip install uv
+uv run app.py
+
+# --- オプションB（手動）：venv + pipを使用 ---
+# 手動セットアップを好む場合：
+
+# 2. 仮想環境を作成してアクティベートする（Python 3.10推奨）
+python -m venv .venv
+source .venv/bin/activate
+
+# 3. 依存関係をインストールする
+# （仮想環境がアクティブであることを確認）
+# pipを更新
+python -m pip install --upgrade pip
+
+# CUDA版に合わせたPyTorchをインストール（https://pytorch.orgで確認）
+# CUDA 12.1の例：
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+# CPUのみの例（処理は遅くなります）：
+# pip install torch torchvision torchaudio
+
+# その他の要件をインストール（正確なリストはpyproject.tomlを参照）
+pip install -r requirements.txt
+
+# 4. アプリケーションを起動する
+# （'dia'ディレクトリにいること、環境がアクティブであることを確認）
+python app.py
+
+# --- インターフェースにアクセス ---
+# ブラウザを開き、次のURLにアクセス：http://127.0.0.1:7860
+# （正確なURLはターミナル出力で確認）
+</code></pre>
+                    </div>
+                </div>
+                <div class="installation-panel" id="online-panel">
+                    <div class="code-block">
+                        <pre><code>### Dia 1.6B TTS オンラインデモの使用
+
+Dia 1.6B TTSはHugging Face Spacesで直接試すことができます：
+https://huggingface.co/spaces/nari-labs/Dia-1.6B
+
+1. ページにアクセスする
+2. テキストを入力する（[S1]、[S2]などのタグで話者を指定）
+3. 必要に応じて音声プロンプトをアップロードする
+4. 生成ボタンをクリックする
+5. 出力音声を聴いてダウンロードする</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="technical" class="section section-paper">
+        <div class="container">
+            <h2 class="section-title">Dia 1.6B TTS 技術情報</h2>
+            <div class="paper-content">
+                <div class="paper-image">
+                    <img src="images/dia-tts.png" alt="Dia 1.6B TTS アーキテクチャ図">
+                </div>
+                <div class="paper-info">
+                    <h3>Dia 1.6B TTS - 超リアルな対話合成モデル</h3>
+                    <p>Dia 1.6B TTSは、1.6Bパラメータを持つ最先端のテキスト読み上げモデルで、自然なイントネーション、リズム、感情を持つ人間のような声を生成します。エンタープライズグレードのGPUでは、Dia 1.6B TTSはリアルタイムでオーディオを生成でき、A4000 GPUは約40トークン/秒を生成します（86トークンが1秒のオーディオに相当）。</p>
+                    <p>フルバージョンを実行するには約10GBのVRAMが必要です。Dia 1.6B TTSの量子化バージョンは、ローエンドハードウェアでのアクセシビリティを向上させるために将来のアップデートで計画されています。</p>
+                    <div class="paper-links">
+                        <a href="https://github.com/nari-labs/dia" class="btn secondary" target="_blank"><i class="fab fa-github"></i> Dia 1.6B TTS用GitHubリポジトリ</a>
+                        <a href="https://huggingface.co/spaces/nari-labs/Dia-1.6B" class="btn primary" target="_blank"><i class="fas fa-globe"></i> Dia 1.6B TTSのオンラインデモ</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="images/favicon.svg" alt="Dia TTS ロゴ">
+                    <h2>Dia TTS</h2>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h3>プロジェクト</h3>
+                        <ul>
+                            <li><a href="#overview">概要</a></li>
+                            <li><a href="#features">特徴</a></li>
+                            <li><a href="#demos">デモ</a></li>
+                            <li><a href="#installation">インストール</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>リソース</h3>
+                        <ul>
+                            <li><a href="https://github.com/nari-labs/dia" target="_blank">GitHub</a></li>
+                            <li><a href="https://huggingface.co/spaces/nari-labs/Dia-1.6B" target="_blank">Hugging Face</a></li>
+                            <li><a href="https://tally.so/r/meokbo" target="_blank">Nari Labs</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Dia TTS. Dia 1.6B TTSを使用した超リアルな対話生成のためのAI音声モデル</p>
+                <p class="footer-disclaimer">
+                  このウェブサイトは、Dia 1.6B TTSを紹介するAI愛好家による独立したファンメイドプロジェクトです。<br> 公式のDia TTSチームやNari Labsとは提携、承認、または関連していません。
+                </p>
+                <div class="footer-lang-switch">
+                  <a href="index.html">EN</a> |
+                  <a href="de.html">DE</a> |
+                  <a href="es.html">ES</a> |
+                  <a href="fr.html">FR</a> |
+                  <a href="ja.html" class="active">JA</a> |
+                  <a href="kr.html">KR</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/seo-animations.js" defer></script>
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+</body>
+</html>
