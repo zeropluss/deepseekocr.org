@@ -1,5 +1,6 @@
 :root {
   color-scheme: dark;
+  --demo-iframe-height: clamp(800px, 113vh, 1280px);
 }
 
 html {
@@ -100,8 +101,9 @@ nav .nav-links a {
   display: flex;
   flex-direction: column;
   gap: clamp(18px, 3vw, 28px);
-  max-width: 900px;
+  max-width: 1200px;
   width: 100%;
+  align-items: flex-start;
   margin: 0 auto;
 }
 
@@ -230,6 +232,8 @@ nav .nav-links a {
 
 .embed-iframe {
   max-width: 100%;
+  width: 100%;
+  height: var(--demo-iframe-height);
   border-radius: 26px;
   border: 1px solid rgba(148, 163, 184, 0.32);
   box-shadow: 0 36px 96px rgba(14, 165, 233, 0.45);
@@ -306,6 +310,8 @@ nav .nav-links a {
 }
 
 .hero-video {
+  width: 100%;
+  align-self: stretch;
   position: relative;
   border-radius: 26px;
   overflow: hidden;
@@ -313,7 +319,7 @@ nav .nav-links a {
     0 26px 70px rgba(14, 165, 233, 0.32),
     0 0 0 1px rgba(148, 163, 184, 0.25),
     inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  min-height: 460px;
+  min-height: var(--demo-iframe-height);
   background: linear-gradient(135deg, rgba(30, 41, 59, 0.82), rgba(15, 23, 42, 0.92));
 }
 
@@ -334,32 +340,15 @@ nav .nav-links a {
 .responsive-embed {
   position: relative;
   width: 100%;
-  aspect-ratio: 16/9;
-  min-height: 460px;
-}
-
-@supports not (aspect-ratio: 16/9) {
-  .responsive-embed {
-    padding-bottom: 56.25%;
-    height: 0;
-  }
-
-  .responsive-embed iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-  }
+  height: var(--demo-iframe-height);
 }
 
 .responsive-embed iframe {
-  position: absolute;
-  inset: 0;
+  position: relative;
   width: 100%;
   height: 100%;
   border: 0;
+  display: block;
 }
 
 section {
