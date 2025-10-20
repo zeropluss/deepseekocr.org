@@ -91,7 +91,7 @@ nav .nav-links a {
   display: flex;
   flex-direction: column;
   gap: clamp(28px, 5vw, 52px);
-  align-items: stretch;
+  align-items: center;
   position: relative;
   z-index: 2;
 }
@@ -100,7 +100,9 @@ nav .nav-links a {
   display: flex;
   flex-direction: column;
   gap: clamp(18px, 3vw, 28px);
-  max-width: 680px;
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
 }
 
 .hero-main .hero-badge {
